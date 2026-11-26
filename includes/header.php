@@ -7,7 +7,7 @@
  *   $pageTitle       string judul halaman; kosong = beranda
  *   $pageDescription string deskripsi untuk mesin pencari
  *   $pagePath        string alamat halaman tanpa kode bahasa, misalnya 'projects'
- *   $isHome          bool   true di beranda (tautan navbar jadi #bagian)
+ *   $isHome          bool   true di beranda (tautan navbar jadi #bagian, navbar melayang)
  *   $noIndex         bool   true supaya halaman tidak masuk mesin pencari (404)
  *   $navActive       string kunci menu yang ditandai aktif (misalnya 'projects')
  *   $ogImage         array  gambar pratinjau media sosial: ['url' => ..., 'w' => ..., 'h' => ...]
@@ -34,25 +34,8 @@ $pageDescription = $pageDescription ?? tr($profile, 'meta_desc');
 
 $docTitle  = $pageTitle === '' ? $fullName . ' · ' . t('meta.site') : $pageTitle . ' · ' . $fullName;
 
-// Bagian yang punya isi (kalau database bermasalah, misalnya di halaman 404, tampilkan semua)
-try {
-    $sections = home_sections();
-} catch (Throwable $e) {
-    $sections = array_fill_keys(['about', 'skills', 'projects', 'all_projects', 'experience', 'achievements', 'contact'], true);
-}
-
-// Tautan navbar: di beranda cukup #bagian, di halaman lain menuju beranda#bagian.
-// Bagian yang kosong tidak ditampilkan. "Project" menuju halaman daftar kalau belum ada yang unggulan.
-$home = $isHome ? '' : lang_url('');
-$navItems = [];
-foreach (['about' => 'nav.about', 'skills' => 'nav.skills', 'projects' => 'nav.projects',
-          'experience' => 'nav.experience', 'achievements' => 'nav.achievements', 'contact' => 'nav.contact'] as $id => $key) {
-    if (!empty($sections[$id])) {
-        $navItems[] = [$id, t($key), $home . '#' . $id];
-    } elseif ($id === 'projects' && !empty($sections['all_projects'])) {
-        $navItems[] = [$id, t($key), lang_url('projects')];
-    }
-}
+// Menu navigasi (bagian yang kosong tidak ditampilkan)
+$navItems = nav_items($isHome);
 ?>
 <!doctype html>
 <html lang="<?= e(lang()) ?>">
@@ -88,11 +71,10 @@ foreach (['about' => 'nav.about', 'skills' => 'nav.skills', 'projects' => 'nav.p
   <meta name="twitter:card" content="summary_large_image">
   <?php endif; ?>
 
-  <meta name="theme-color" content="#F2F5FF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#14111F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F3F4F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0C0F" media="(prefers-color-scheme: dark)">
 
-  <link rel="preload" href="/assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/lexend-mega-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <?php if ($preloadImage): ?>
   <link rel="preload" as="image" href="<?= e($preloadImage['src']) ?>" imagesrcset="<?= e($preloadImage['srcset']) ?>" imagesizes="<?= e($preloadImage['sizes']) ?>" fetchpriority="high">
   <?php endif; ?>
@@ -127,41 +109,24 @@ foreach (['about' => 'nav.about', 'skills' => 'nav.skills', 'projects' => 'nav.p
 <body>
 <?php require ROOT_PATH . '/includes/icons.php'; ?>
 <?php if ($introEnabled): ?>
-<div class="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="intro-panel" aria-hidden="true"><span><?= e($fullName) ?></span></div>
 <?php endif; ?>
 <a class="skip-link" href="#main"><?= e(t('skip')) ?></a>
 
-<header class="nav" id="top">
-  <div class="wrap">
-    <div class="nav-in box">
-      <a class="brand" href="<?= e(lang_url('')) ?>" aria-label="<?= e($fullName . ' — ' . t('nav.home')) ?>">
-        <b aria-hidden="true"><?= e(initials($fullName)) ?>.</b>
-        <span><?= e($fullName) ?></span>
-      </a>
-
-      <nav class="links" id="nav-links" aria-label="<?= e(t('nav.label')) ?>">
-        <?php foreach ($navItems as [$id, $label, $href]): ?>
-        <a href="<?= e($href) ?>"<?= $navActive === $id ? ' aria-current="true"' : '' ?>><?= e($label) ?></a>
-        <?php endforeach; ?>
-      </nav>
-
-      <div class="tools">
-        <div class="lang" role="group" aria-label="<?= e(t('lang.switch')) ?>">
-          <?php foreach (languages() as $code): ?>
-          <a href="<?= e(lang_url($pagePath, $code)) ?>" hreflang="<?= e($code) ?>" lang="<?= e($code) ?>"
-             <?= $code === lang() ? 'aria-current="true"' : '' ?>><?= e(strtoupper($code)) ?></a>
-          <?php endforeach; ?>
-        </div>
-        <button class="ibtn white theme-btn" type="button" aria-label="<?= e(t('theme.toggle')) ?>" aria-pressed="false">
-          <?= icon('moon', 'i i-moon') ?><?= icon('sun', 'i i-sun') ?>
-        </button>
-        <button class="ibtn white menu-btn" type="button" aria-controls="nav-links" aria-expanded="false"
-                aria-label="<?= e(t('nav.menu_open')) ?>"
-                data-label-open="<?= e(t('nav.menu_open')) ?>" data-label-close="<?= e(t('nav.menu_close')) ?>">
-          <?= icon('menu', 'i i-menu') ?><?= icon('x', 'i i-close') ?>
-        </button>
-      </div>
-    </div>
+<?php /* Di beranda menu utama ada di dalam bingkai hero; navbar ini melayang dan baru muncul setelah hero lewat. */ ?>
+<header class="nav<?= $isHome ? ' is-floating' : '' ?>" id="top">
+  <div class="wrap nav-in">
+    <?php if ($isHome): ?>
+    <span aria-hidden="true"></span>
+    <?php else: ?>
+    <a class="arrow-link nav-home" href="<?= e(lang_url('')) ?>"><?= icon('home') ?><?= e(t('nav.home')) ?></a>
+    <?php endif; ?>
+    <nav class="links" aria-label="<?= e(t('nav.label')) ?>">
+      <?php foreach ($navItems as [$id, $label, $href]): ?>
+      <a href="<?= e($href) ?>"<?= $navActive === $id ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
+      <?php endforeach; ?>
+    </nav>
+    <?php $menuId = 'menu-top'; require ROOT_PATH . '/includes/nav_tools.php'; ?>
   </div>
 </header>
 

@@ -65,7 +65,7 @@ $lockMinutes = (int) ceil($lock / 60);
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Masuk · Panel admin</title>
-  <link rel="preload" href="/assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
   <link rel="stylesheet" href="<?= e(asset('css/admin.css')) ?>">
   <script>
@@ -85,8 +85,8 @@ $lockMinutes = (int) ceil($lock / 60);
 <main class="auth" id="main">
   <div class="auth-card">
     <div class="auth-head">
-      <a class="brand" href="/"><b aria-hidden="true">ZDS.</b><span>Panel admin</span></a>
-      <span class="sticker bg-yellow" style="--r:3deg"><?= icon('lock') ?>Khusus admin</span>
+      <a class="brand" href="/"><span>Panel admin</span></a>
+      <span class="sticker"><?= icon('lock') ?>Khusus admin</span>
     </div>
 
     <div>
@@ -139,7 +139,7 @@ $lockMinutes = (int) ceil($lock / 60);
         <?php endif; ?>
       </div>
 
-      <button class="btn bg-blue" type="submit" <?= $lock > 0 ? 'disabled' : '' ?>><?= icon('lock') ?>Masuk</button>
+      <button class="btn btn-primary" type="submit" <?= $lock > 0 ? 'disabled' : '' ?>><?= icon('lock') ?>Masuk</button>
     </form>
 
     <a class="auth-back" href="/"><?= icon('arrow') ?>Kembali ke website</a>

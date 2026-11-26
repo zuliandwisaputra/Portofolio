@@ -2,8 +2,6 @@
 /**
  * Teks tetap berbahasa Indonesia (label tombol, judul bagian, dan sejenisnya).
  * Teks konten seperti judul project disimpan di database, bukan di sini.
- *
- * Judul bagian: kata di dalam [kurung siku] ditampilkan dalam balok warna.
  */
 
 return [
@@ -18,59 +16,79 @@ return [
     'nav.skills'         => 'Skill',
     'nav.projects'       => 'Project',
     'nav.experience'     => 'Pengalaman',
-    'nav.achievements'   => 'Sertifikat',
+    'nav.certificates'   => 'Sertifikat',
+    'nav.competitions'   => 'Lomba',
     'nav.contact'        => 'Kontak',
-    'nav.menu_open'      => 'Buka menu',
-    'nav.menu_close'     => 'Tutup menu',
-    'nav.home'           => 'Ke beranda',
+    'nav.menu'           => 'Menu',
+    'nav.home'           => 'Beranda',
 
     'theme.toggle'       => 'Ganti tema terang atau gelap',
 
     // Hero
-    'hero.hello'         => 'Halo! Saya',
+    'hero.photo_alt'     => 'Foto :name',
+    'hero.roles'         => 'Peran',
     'hero.see_projects'  => 'Lihat project',
     'hero.download_cv'   => 'Unduh CV',
-    'hero.start_here'    => 'mulai dari sini!',
-    'hero.photo_alt'     => 'Foto :name',
-    'hero.photo_soon'    => 'foto segera hadir',
-    'hero.code_hello'    => 'Halo!',
     'hero.stats'         => 'Ringkasan karya',
+    'hero.stack'         => 'Stack',
+    'hero.social'        => 'Media sosial',
     'stat.projects'      => 'Project',
     'stat.certificates'  => 'Sertifikat',
     'stat.competitions'  => 'Lomba',
-    'skills.band'        => 'Daftar skill',
 
-    // Judul bagian
-    'about.label'        => 'Tentang',
-    'about.title'        => 'Kenalan dulu, [yuk]',
-    'skills.label'       => 'Skill',
-    'skills.title'       => 'Alat tempur [sehari-hari]',
-    'skills.count'       => ':n skill',
-    'projects.label'     => 'Project',
-    'projects.title'     => 'Project [unggulan]',
-    'projects.all'       => 'Lihat semua project',
+    // Tentang
+    'about.kicker'       => 'Tentang saya',
+    'about.title'        => 'Tentang',
+    'fact.name'          => 'Nama',
+    'fact.role'          => 'Peran',
+    'fact.email'         => 'Email',
+
+    // Skill
+    'skills.kicker'      => 'Skill',
+    'skills.title'       => 'Keahlian',
+    'skills.meta'        => ':n skill · :c kategori',
+
+    // Project
+    'projects.kicker'    => 'Project pilihan',
+    'projects.title'     => 'Project',
+    'projects.count'     => ':n project',
+    'projects.all'       => 'Semua project',
     'projects.detail'    => 'Lihat detail',
-    'experience.label'   => 'Pengalaman',
-    'experience.title'   => 'Perjalanan [sejauh ini]',
+
+    // Pengalaman & pendidikan
+    'experience.kicker'  => 'Pendidikan & pengalaman',
+    'experience.title'   => 'Perjalanan',
+    'experience.newest'  => 'Terbaru di atas',
     'experience.edu'     => 'Pendidikan',
     'experience.work'    => 'Pengalaman',
     'experience.now'     => 'sekarang',
     'experience.current' => 'Sekarang',
-    'experience.photo'   => 'Lihat foto',
+    'experience.photo'   => 'Lihat foto: :title',
     'experience.photo_alt' => 'Foto :title',
     'type.kerja'         => 'Kerja',
     'type.organisasi'    => 'Organisasi',
     'type.pendidikan'    => 'Pendidikan',
-    'achievements.label' => 'Sertifikat',
-    'achievements.title' => 'Sertifikat & [lomba]',
-    'achievements.more'  => 'Tampilkan lebih banyak',
-    'achievements.proof' => 'Lihat bukti',
-    'achievements.view'  => 'Lihat gambar',
-    'type.sertifikat'    => 'Sertifikat',
-    'type.lomba'         => 'Lomba',
-    'type.penghargaan'   => 'Penghargaan',
-    'contact.label'      => 'Kontak',
-    'contact.title'      => 'Ayo kerja [bareng!]',
+
+    // Sertifikat
+    'certificates.kicker' => 'Sertifikat & kursus',
+    'certificates.title' => 'Sertifikat',
+    'certificates.count' => ':n sertifikat',
+    'certificates.more'  => 'Tampilkan lebih banyak',
+    'certificates.proof' => 'Kredensial',
+    'certificates.image_alt' => 'Sertifikat: :title',
+
+    // Lomba
+    'competitions.kicker' => 'Kompetisi',
+    'competitions.title' => 'Lomba',
+    'competitions.count' => ':n lomba',
+    'competitions.type'  => 'Lomba',
+    'competitions.joined'=> 'Peserta',
+    'competitions.proof' => 'Bukti',
+    'competitions.photo' => 'Foto',
+
+    // Kontak
+    'contact.kicker'     => 'Kontak',
+    'contact.title'      => 'Mari bekerja sama',
     'contact.body'       => 'Punya project, tawaran magang, atau sekadar mau menyapa? Kirim pesan lewat form, atau email saya langsung.',
     'contact.email'      => 'Kirim email',
     'contact.whatsapp'   => 'Chat WhatsApp',
@@ -100,11 +118,10 @@ return [
     // Halaman project
     'page.projects'      => 'Semua project',
     'page.projects_desc' => 'Daftar semua project :name, bisa disaring per kategori.',
+    'projects.page_kicker' => 'Karya',
     'projects.filter'    => 'Saring kategori',
     'projects.filter_all'=> 'Semua',
-    'projects.count'     => ':n project',
     'projects.empty'     => 'Belum ada project di kategori ini.',
-    'projects.page_title'=> 'Semua [project]',
     'projects.none'      => 'Belum ada project yang ditampilkan. Nantikan, ya!',
     'projects.back_home' => 'Kembali ke beranda',
     'project.back'       => 'Semua project',
@@ -120,11 +137,9 @@ return [
     'project.open_image' => 'Buka gambar ukuran penuh',
 
     // Footer & 404
-    'footer.thanks'      => 'Terima kasih sudah mampir!',
     'footer.back_top'    => 'Kembali ke atas',
-    'footer.made_with'   => 'dibuat dengan PHP & MySQL',
     'footer.social'      => 'Media sosial',
-    'page.home'          => 'Beranda',
+    'footer.nav'         => 'Navigasi footer',
     'page.not_found'     => 'Halaman tidak ditemukan',
     '404.title'          => 'Ups, halaman ini tidak ada.',
     '404.body'           => 'Alamatnya mungkin salah ketik, atau halamannya sudah dipindah.',

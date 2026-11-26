@@ -2,8 +2,6 @@
 /**
  * Fixed English texts (button labels, section titles, and so on).
  * Content such as project titles is stored in the database, not here.
- *
- * Section titles: the word in [square brackets] is shown in a colored block.
  */
 
 return [
@@ -18,59 +16,79 @@ return [
     'nav.skills'         => 'Skills',
     'nav.projects'       => 'Projects',
     'nav.experience'     => 'Experience',
-    'nav.achievements'   => 'Certificates',
+    'nav.certificates'   => 'Certificates',
+    'nav.competitions'   => 'Competitions',
     'nav.contact'        => 'Contact',
-    'nav.menu_open'      => 'Open menu',
-    'nav.menu_close'     => 'Close menu',
-    'nav.home'           => 'Go to home page',
+    'nav.menu'           => 'Menu',
+    'nav.home'           => 'Home',
 
     'theme.toggle'       => 'Switch between light and dark theme',
 
     // Hero
-    'hero.hello'         => "Hi! I'm",
+    'hero.photo_alt'     => 'Photo of :name',
+    'hero.roles'         => 'Roles',
     'hero.see_projects'  => 'See projects',
     'hero.download_cv'   => 'Download CV',
-    'hero.start_here'    => 'start here!',
-    'hero.photo_alt'     => 'Photo of :name',
-    'hero.photo_soon'    => 'photo coming soon',
-    'hero.code_hello'    => 'Hello!',
     'hero.stats'         => 'Work at a glance',
+    'hero.stack'         => 'Stack',
+    'hero.social'        => 'Social media',
     'stat.projects'      => 'Projects',
     'stat.certificates'  => 'Certificates',
     'stat.competitions'  => 'Competitions',
-    'skills.band'        => 'Skill list',
 
-    // Section titles
-    'about.label'        => 'About',
-    'about.title'        => 'Nice to [meet you]',
-    'skills.label'       => 'Skills',
-    'skills.title'       => 'My everyday [toolkit]',
-    'skills.count'       => ':n skills',
-    'projects.label'     => 'Projects',
-    'projects.title'     => '[Featured] projects',
-    'projects.all'       => 'See all projects',
+    // About
+    'about.kicker'       => 'About me',
+    'about.title'        => 'About',
+    'fact.name'          => 'Name',
+    'fact.role'          => 'Role',
+    'fact.email'         => 'Email',
+
+    // Skills
+    'skills.kicker'      => 'Skills',
+    'skills.title'       => 'Expertise',
+    'skills.meta'        => ':n skills · :c categories',
+
+    // Projects
+    'projects.kicker'    => 'Selected work',
+    'projects.title'     => 'Projects',
+    'projects.count'     => ':n projects',
+    'projects.all'       => 'All projects',
     'projects.detail'    => 'View details',
-    'experience.label'   => 'Experience',
-    'experience.title'   => 'The journey [so far]',
+
+    // Experience & education
+    'experience.kicker'  => 'Education & experience',
+    'experience.title'   => 'Journey',
+    'experience.newest'  => 'Newest first',
     'experience.edu'     => 'Education',
     'experience.work'    => 'Experience',
-    'experience.now'     => 'now',
+    'experience.now'     => 'present',
     'experience.current' => 'Current',
-    'experience.photo'   => 'View photo',
+    'experience.photo'   => 'View photo: :title',
     'experience.photo_alt' => 'Photo of :title',
     'type.kerja'         => 'Work',
     'type.organisasi'    => 'Organization',
     'type.pendidikan'    => 'Education',
-    'achievements.label' => 'Certificates',
-    'achievements.title' => 'Certificates & [awards]',
-    'achievements.more'  => 'Show more',
-    'achievements.proof' => 'View credential',
-    'achievements.view'  => 'View image',
-    'type.sertifikat'    => 'Certificate',
-    'type.lomba'         => 'Competition',
-    'type.penghargaan'   => 'Award',
-    'contact.label'      => 'Contact',
-    'contact.title'      => "Let's work [together!]",
+
+    // Certificates
+    'certificates.kicker' => 'Certificates & courses',
+    'certificates.title' => 'Certificates',
+    'certificates.count' => ':n certificates',
+    'certificates.more'  => 'Show more',
+    'certificates.proof' => 'Credential',
+    'certificates.image_alt' => 'Certificate: :title',
+
+    // Competitions
+    'competitions.kicker' => 'Competitions',
+    'competitions.title' => 'Contests',
+    'competitions.count' => ':n competitions',
+    'competitions.type'  => 'Competition',
+    'competitions.joined'=> 'Participant',
+    'competitions.proof' => 'Proof',
+    'competitions.photo' => 'Photo',
+
+    // Contact
+    'contact.kicker'     => 'Contact',
+    'contact.title'      => "Let's work together",
     'contact.body'       => 'Have a project, an internship offer, or just want to say hi? Send a message through the form, or email me directly.',
     'contact.email'      => 'Send an email',
     'contact.whatsapp'   => 'Chat on WhatsApp',
@@ -100,11 +118,10 @@ return [
     // Project pages
     'page.projects'      => 'All projects',
     'page.projects_desc' => 'Every project by :name, filterable by category.',
+    'projects.page_kicker' => 'Work',
     'projects.filter'    => 'Filter by category',
     'projects.filter_all'=> 'All',
-    'projects.count'     => ':n projects',
     'projects.empty'     => 'No projects in this category yet.',
-    'projects.page_title'=> 'All [projects]',
     'projects.none'      => 'No projects to show yet. Stay tuned!',
     'projects.back_home' => 'Back to home',
     'project.back'       => 'All projects',
@@ -120,11 +137,9 @@ return [
     'project.open_image' => 'Open full-size image',
 
     // Footer & 404
-    'footer.thanks'      => 'Thanks for stopping by!',
     'footer.back_top'    => 'Back to top',
-    'footer.made_with'   => 'built with PHP & MySQL',
     'footer.social'      => 'Social media',
-    'page.home'          => 'Home',
+    'footer.nav'         => 'Footer navigation',
     'page.not_found'     => 'Page not found',
     '404.title'          => 'Oops, this page does not exist.',
     '404.body'           => 'The address may have a typo, or the page has moved.',

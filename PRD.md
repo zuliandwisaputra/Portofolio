@@ -14,8 +14,8 @@ Keputusan yang sudah diambil:
 | Hal                               | Keputusan                                                                                                       |
 |-----------------------------------|-----------------------------------------------------------------------------------------------------------------|
 | Backend                           | PHP Native + MySQL, tanpa framework                                                                             |
-| Konten yang dikelola dari admin   | Project, skill, pengalaman & pendidikan, sertifikat & lomba                                                     |
-| Hero dan animasi                  | Foto diri di hero, animasi masuk saat website dibuka, dan animasi scroll; tanpa model 3D                        |
+| Konten yang dikelola dari admin   | Project, skill, pengalaman & pendidikan, sertifikat, lomba                                                      |
+| Hero dan animasi                  | Foto diri tanpa latar di depan nama besar, animasi masuk saat website dibuka, dan animasi scroll; tanpa model 3D |
 | Bahasa                            | Indonesia dan Inggris, dengan tombol ganti bahasa                                                               |
 | Tampilan                          | Tema terang dan gelap, dengan tombol ganti tema                                                                 |
 | Pembaca sasaran                   | Perekrut, calon klien freelance, penilai tugas, dan pengunjung umum                                             |
@@ -69,7 +69,7 @@ selesai.
 
 - Panel admin dengan login untuk satu akun
 
-- CRUD untuk project, skill, pengalaman & pendidikan, sertifikat & lomba
+- CRUD untuk project, skill, pengalaman & pendidikan, sertifikat, dan lomba
 
 - Pengaturan profil: nama, peran, teks Tentang, foto hero, file CV,
   tautan media sosial
@@ -108,16 +108,17 @@ Beranda memuat semua bagian penting dalam satu halaman panjang.
 
 | Halaman        | Alamat                   | Isi                                                                                         |
 |----------------|--------------------------|---------------------------------------------------------------------------------------------|
-| Beranda        | /id/ atau /en/           | Hero, Tentang, Skill, Project unggulan, Pengalaman & pendidikan, Sertifikat & lomba, Kontak |
+| Beranda        | /id/ atau /en/           | Hero, Tentang, Skill, Project unggulan, Pengalaman & pendidikan, Sertifikat, Lomba, Kontak  |
 | Daftar project | /id/projects             | Semua project yang sudah terbit, dengan filter kategori                                     |
 | Detail project | /id/project/nama-project | Galeri gambar, deskripsi, peran, tahun, teknologi, tautan demo dan repo                     |
 | 404            | Alamat yang tidak ada    | Pesan singkat dan tombol kembali ke beranda                                                 |
 
 **Urutan bagian di beranda**
 
-1.  Hero: nama lengkap Zulian Dwi Saputra, badge status, peran yang
-    berganti, satu kalimat tagline, tombol "Lihat project" dan "Unduh
-    CV", ikon media sosial, angka ringkas, serta foto diri.
+1.  Hero: foto diri tanpa latar di depan nama lengkap Zulian Dwi
+    Saputra yang berukuran besar, peran yang berganti, satu kalimat
+    tagline, tombol "Lihat project" dan "Unduh CV", ikon media sosial,
+    dan angka ringkas.
 
 2.  Tentang: dua sampai tiga paragraf perkenalan dan tautan media
     sosial.
@@ -130,18 +131,36 @@ Beranda memuat semua bagian penting dalam satu halaman panjang.
 
 5.  Pengalaman & pendidikan: timeline, yang terbaru di atas.
 
-6.  Sertifikat & lomba: kartu, yang terbaru di atas. Enam pertama
-    langsung tampil, sisanya lewat tombol "Tampilkan lebih banyak".
+6.  Sertifikat: kartu, yang terbaru di atas. Enam pertama langsung
+    tampil, sisanya lewat tombol "Tampilkan lebih banyak".
 
-7.  Kontak: form (nama, email, pesan) dan tautan email, WhatsApp,
-    GitHub, LinkedIn, Instagram.
+7.  Lomba: daftar baris, yang terbaru di atas. Tiap baris berisi hasil
+    (misalnya Juara 2, atau "Peserta" kalau kosong), nama lomba,
+    penyelenggara, bulan, serta tautan bukti dan foto kalau ada.
+
+8.  Kontak: form (nama, email, pesan) dan tautan email, WhatsApp
+    (hanya kalau nomornya diisi di Profil), serta ikon media sosial.
 
 **Elemen di semua halaman**
 
-- Navbar menempel di atas, berisi tautan ke tiap bagian, tombol ganti
-  bahasa, dan tombol ganti tema.
+- Menu: Tentang, Skill, Project, Pengalaman, Sertifikat, Lomba, Kontak.
 
-- Footer berisi nama, tahun, dan tautan media sosial.
+- Di beranda, menu berada di dalam bingkai hero: ikon media sosial di
+  kiri atas, menu di tengah, pilihan bahasa dan tombol tema di kanan.
+  Setelah bingkai hero digulir lewat, navbar melayang turun dari atas.
+  Di halaman lain navbar menempel di atas, dengan tautan Beranda di
+  kiri.
+
+- Di layar sempit (899 px ke bawah) menu dilipat ke tombol "Menu".
+  Kalau JavaScript mati, tautan menu tetap tampil sebagai baris yang
+  bisa digeser.
+
+- Tidak ada logo inisial (misalnya "ZDS") dan tidak ada badge status
+  di mana pun.
+
+- Footer berisi menu, ikon media sosial, nama lengkap berukuran besar
+  yang selalu tampil utuh (tidak terpotong), tahun, dan tautan kembali
+  ke atas.
 
 - Bagian yang belum punya isi di database tidak ditampilkan, jadi tidak
   ada judul bagian yang kosong.
@@ -196,9 +215,17 @@ satu menu untuk tiap jenis konten.
 | Project                 | Tambah, ubah, hapus, tandai unggulan                                | Judul, ringkasan, deskripsi, peran, kategori, tahun, teknologi yang dipakai, gambar sampul, galeri, tautan website (opsional), tautan repo GitHub (opsional)   |
 | Skill                   | Tambah, ubah, hapus                                                 | Nama, kategori, tingkat (opsional)                                                                                                                             |
 | Pengalaman & pendidikan | Tambah, ubah, hapus                                                 | Jenis (kerja, organisasi, pendidikan), posisi atau jurusan, nama tempat, tanggal mulai dan selesai, deskripsi                                                  |
-| Sertifikat & lomba      | Tambah, ubah, hapus                                                 | Jenis (sertifikat, lomba, penghargaan), judul, penyelenggara, tanggal, hasil, gambar, tautan bukti                                                             |
+| Sertifikat              | Tambah, ubah, hapus                                                 | Judul, penyelenggara, tanggal, hasil, gambar sertifikat, tautan kredensial                                                                                     |
+| Lomba                   | Tambah, ubah, hapus                                                 | Judul lomba, penyelenggara, tanggal, hasil (misalnya Juara 2), foto, tautan bukti                                                                              |
 | Pesan                   | Membaca, menandai sudah dibaca, menghapus                           | Hanya tampilan                                                                                                                                                 |
-| Profil                  | Mengubah data diri dan pengaturan website                           | Nama, daftar peran, tagline, badge status, teks Tentang, foto hero, file CV, tautan media sosial, deskripsi untuk mesin pencari, animasi masuk aktif atau mati |
+| Profil                  | Mengubah data diri dan pengaturan website                           | Nama, daftar peran, tagline, teks Tentang, foto hero, file CV, tautan media sosial, deskripsi untuk mesin pencari, animasi masuk aktif atau mati               |
+
+Sertifikat dan Lomba adalah dua menu terpisah, walaupun datanya
+disimpan di tabel yang sama (achievements, dibedakan kolom type). Di
+form keduanya tetap ada pilihan Jenis, supaya data yang salah masuk bisa
+dipindah. Jenis "penghargaan" tidak dipakai lagi; data lama berjenis ini
+tidak tampil di website dan diberi tanda di menu Lomba supaya diubah
+atau dihapus.
 
 **Aturan di semua form**
 
@@ -209,8 +236,8 @@ satu menu untuk tiap jenis konten.
   tampil di halaman publik.
 
 - Project dan skill diurutkan dengan angka urutan; angka kecil tampil
-  lebih dulu. Pengalaman dan sertifikat diurutkan otomatis dari tanggal
-  terbaru.
+  lebih dulu. Pengalaman, sertifikat, dan lomba diurutkan otomatis dari
+  tanggal terbaru.
 
 - Teknologi pada project dipilih dari daftar skill, sehingga tidak perlu
   diketik ulang.
@@ -230,48 +257,53 @@ satu menu untuk tiap jenis konten.
 
 | Jenis file                                     | Format         | Ukuran maksimum      | Catatan                                                                   |
 |------------------------------------------------|----------------|----------------------|---------------------------------------------------------------------------|
-| Gambar sampul, galeri, sertifikat, foto profil | JPG, PNG, WebP | 2 MB per file        | Diperkecil otomatis ke lebar 1600 px, plus versi kecil 600 px untuk kartu |
+| Gambar sampul, galeri, sertifikat, foto lomba  | JPG, PNG, WebP | 2 MB per file        | Diperkecil otomatis ke lebar 1600 px, plus versi kecil 600 px untuk kartu |
+| Foto hero                                      | PNG atau WebP tanpa latar (JPG tetap bisa) | 2 MB | Diperkecil otomatis ke lebar 1200 px, plus versi kecil 600 px; latar transparan tetap transparan |
 | Galeri project                                 | JPG, PNG, WebP | 8 gambar per project | Tiap gambar punya teks alt dua bahasa                                     |
 | CV                                             | PDF            | 5 MB per file        | Satu file untuk tiap bahasa                                               |
 
 ## Hero dan animasi
 
-Hero menampilkan foto Zulian di samping nama dan perannya, tanpa model
-3D. Kesan pertama dibangun lewat animasi masuk saat website dibuka dan
-animasi scroll di tiap bagian.
+Hero bergaya editorial: bingkai besar bertepi hitam berisi foto Zulian
+(berwarna, tanpa latar) yang berdiri di depan nama lengkapnya yang
+berukuran sangat besar. Tanpa model 3D. Kesan pertama dibangun lewat
+animasi masuk saat website dibuka dan animasi scroll di tiap bagian.
 
 **Isi hero**
 
-- Badge status di atas nama, misalnya "Terbuka untuk magang dan
-  freelance". Teksnya diisi dari menu Profil dan bisa dimatikan.
+- Nama lengkap Zulian Dwi Saputra berukuran besar di belakang foto.
+  Huruf yang tertutup tubuh tetap terbaca samar (putih transparan),
+  memakai foto yang sama sebagai mask.
 
-- Nama lengkap: Zulian Dwi Saputra.
+- Peran yang berganti-ganti dengan efek ketik, di kanan bawah bingkai.
+  Daftar perannya diisi dari menu Profil.
 
-- Peran yang berganti-ganti dengan efek ketik. Daftar perannya diisi
-  dari menu Profil.
+- Menu, ikon media sosial (LinkedIn, GitHub, Instagram, TikTok),
+  pilihan bahasa, dan tombol tema berada di dalam bingkai.
 
-- Satu kalimat tagline.
-
-- Tombol "Lihat project" dan "Unduh CV", diikuti ikon LinkedIn,
-  Instagram, dan GitHub.
+- Di bawah bingkai: satu kalimat tagline, tombol "Lihat project" dan
+  "Unduh CV", lalu angka ringkas.
 
 - Angka ringkas: jumlah project, sertifikat, dan lomba yang berstatus
   Terbit, dihitung otomatis dari database.
 
-- Foto diri dengan bentuk dekoratif dari CSS di belakangnya. Fotonya
-  diunggah dari menu Profil.
+- Di bawah hero ada baris "Stack" berisi nama skill.
 
-- Di desktop teks berada di kiri dan foto di kanan. Di HP foto berada di
-  atas teks.
+- Foto diunggah dari menu Profil, sebaiknya PNG atau WebP yang latarnya
+  sudah dihapus. Tanpa foto, nama tetap tampil di tengah bingkai.
+
+- Di HP nama dipecah dua baris di bagian bawah bingkai, dan peran
+  pindah ke bawah bingkai.
 
 **Animasi masuk**
 
-- Berjalan saat website pertama kali dibuka: badge, nama, peran, tombol,
-  dan foto muncul bergantian, lalu angka ringkas menghitung naik dari
-  nol.
+- Berjalan saat website pertama kali dibuka: panel hitam berisi nama
+  terangkat ke atas, lalu huruf nama muncul satu per satu, disusul
+  foto, menu, peran, dan baris tombol. Angka ringkas menghitung naik
+  dari nol.
 
-- Seluruh urutan selesai dalam 1,5 detik atau kurang. Elemen pertama
-  langsung bergerak, tanpa layar tunggu.
+- Seluruh urutan selesai dalam 1,5 detik atau kurang. Gerakan pertama
+  dimulai dalam 0,2 detik, tanpa layar tunggu panjang.
 
 - Hanya diputar sekali per kunjungan. Berpindah halaman lalu kembali ke
   beranda tidak mengulangnya.
@@ -283,12 +315,14 @@ animasi scroll di tiap bagian.
 - Tiap bagian muncul dengan gerakan halus saat masuk ke layar: judul
   lebih dulu, lalu isinya.
 
-- Kartu project, skill, dan sertifikat muncul berurutan dengan jeda
-  singkat.
+- Kartu project, baris skill, sertifikat, dan lomba muncul berurutan
+  dengan jeda singkat.
 
-- Kartu project sedikit terangkat saat disentuh kursor.
+- Gambar kartu project sedikit terangkat saat disentuh kursor.
 
-- Navbar menandai bagian yang sedang dibaca.
+- Navbar menandai bagian yang sedang dibaca. Navbar melayang turun
+  setelah menu di bingkai hero digulir lewat, dan naik lagi saat
+  kembali ke atas.
 
 - Tiap elemen hanya dianimasikan sekali, tidak berulang saat halaman
   digulir naik-turun.
@@ -300,7 +334,7 @@ animasi scroll di tiap bagian.
 | Cara membuat        | CSS dan JavaScript biasa, tanpa Three.js dan tanpa library animasi       |
 | Yang dianimasikan   | Hanya posisi dan transparansi, supaya tata letak tidak bergeser          |
 | Durasi tiap gerakan | 0,3 sampai 0,6 detik                                                     |
-| Foto hero           | Format WebP, lebar 800 px, target 200 KB atau kurang, dimuat paling awal |
+| Foto hero           | Format WebP, lebar 1200 px (versi kecil 600 px), target 200 KB atau kurang, dimuat paling awal |
 | Skrip animasi       | 10 KB atau kurang                                                        |
 
 **Kapan animasi tidak dijalankan**
@@ -315,8 +349,8 @@ animasi scroll di tiap bagian.
 - Admin mematikan animasi masuk dari menu Profil. Animasi scroll tetap
   berjalan.
 
-Gaya animasi masuk dan foto yang dipakai belum dipilih. Keduanya
-tercatat di bagian Risiko dan pertanyaan terbuka.
+Gaya animasi masuk dan foto hero sudah dipilih Zulian lewat rancangan
+tampilan (lihat bagian Risiko dan pertanyaan terbuka).
 
 ## Rancangan database
 
@@ -327,13 +361,13 @@ sebagai teknologi yang dipakai.
 | Tabel          | Fungsi                                             | Kolom utama                                                                                                                                                                                                                                                               |
 |----------------|----------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | admins         | Akun admin                                         | id, username, password_hash, last_login_at                                                                                                                                                                                                                                |
-| profile        | Data diri dan pengaturan website, hanya satu baris | full_name, roles_ind, roles_eng, tagline_ind, tagline_eng, status_text_ind, status_text_eng, status_enabled, about_ind, about_eng, photo, cv_ind, cv_eng, email, whatsapp, github_url, linkedin_url, instagram_url, meta_desc_ind, meta_desc_eng, intro_animation_enabled |
+| profile        | Data diri dan pengaturan website, hanya satu baris | full_name, roles_ind, roles_eng, tagline_ind, tagline_eng, status_text_ind, status_text_eng, status_enabled (tiga kolom status tidak dipakai lagi), about_ind, about_eng, photo, cv_ind, cv_eng, email, whatsapp, github_url, linkedin_url, instagram_url, tiktok_url, meta_desc_ind, meta_desc_eng, intro_animation_enabled |
 | projects       | Project                                            | id, slug, title_ind, title_eng, summary_ind, summary_eng, description_ind, description_eng, my_role_ind, my_role_eng, category, year, cover_image, demo_url, repo_url, is_featured, status, sort_order                                                                    |
 | project_images | Galeri milik project                               | id, project_id, file_name, alt_ind, alt_eng, sort_order                                                                                                                                                                                                                   |
 | skills         | Skill, sekaligus daftar teknologi untuk project    | id, name, category, level, status, sort_order                                                                                                                                                                                                                             |
 | project_skill  | Penghubung project dan skill                       | project_id, skill_id                                                                                                                                                                                                                                                      |
 | experiences    | Pengalaman & pendidikan                            | id, type, title_ind, title_eng, organization, location, start_date, end_date, is_current, description_ind, description_eng, status                                                                                                                                        |
-| achievements   | Sertifikat & lomba                                 | id, type, title_ind, title_eng, issuer, issued_date, result_ind, result_eng, image, credential_url, status                                                                                                                                                                |
+| achievements   | Sertifikat dan lomba (kolom type: sertifikat atau lomba; nilai lama penghargaan tidak dipakai) | id, type, title_ind, title_eng, issuer, issued_date, result_ind, result_eng, image, credential_url, status                                                                                                                                    |
 | messages       | Pesan dari form kontak                             | id, name, email, body, ip_hash, is_read, created_at                                                                                                                                                                                                                       |
 | login_attempts | Catatan gagal login untuk pengunci                 | id, ip_address, attempted_at                                                                                                                                                                                                                                              |
 
@@ -403,7 +437,7 @@ portofolio/
 ├── lang/ id.php, en.php (teks tombol dan judul bagian)  
 ├── assets/  
 │ ├── css/ style.css, admin.css  
-│ ├── js/ main.js, theme.js, animations.js  
+│ ├── js/ main.js, theme.js, anim.js  
 │ └── img/ ikon dan gambar tetap  
 ├── uploads/ projects/, achievements/, profile/, cv/  
 └── database/ portofolio.sql
@@ -434,7 +468,8 @@ admin aman, dan semua isi terbaca di kedua bahasa dan kedua tema.
   dikecilkan saat rilis.
 
 - Paling banyak dua keluarga font, dengan teks tetap tampil selama font
-  dimuat.
+  dimuat. Saat ini hanya satu: Plus Jakarta Sans (disimpan di server
+  sendiri, lisensi SIL Open Font License).
 
 **Keamanan**
 
@@ -527,7 +562,7 @@ Website siap rilis kalau semua butir di bawah sudah dicentang.
 
 **Halaman publik**
 
-- [ ] Beranda menampilkan ketujuh bagian dengan isi dari database
+- [ ] Beranda menampilkan kedelapan bagian dengan isi dari database
 
 - [ ] Daftar project bisa difilter per kategori, dan detail project
   terbuka lewat alamat slug
@@ -549,7 +584,7 @@ Website siap rilis kalau semua butir di bawah sudah dicentang.
 - [ ] Semua halaman dan aksi admin menolak akses tanpa login
 
 - [ ] Tambah, ubah, dan hapus berjalan untuk project, skill, pengalaman
-  & pendidikan, serta sertifikat & lomba
+  & pendidikan, sertifikat, dan lomba (menu terpisah)
 
 - [ ] Unggahan dengan format atau ukuran yang salah ditolak dengan pesan
   yang jelas
@@ -562,9 +597,9 @@ Website siap rilis kalau semua butir di bawah sudah dicentang.
 
 **Hero dan animasi**
 
-- [ ] Hero menampilkan nama Zulian Dwi Saputra, badge status, peran
-  berganti, foto, dua tombol, ikon media sosial, dan angka ringkas yang
-  sesuai isi database
+- [ ] Hero menampilkan nama Zulian Dwi Saputra di belakang foto tanpa
+  latar, peran berganti, dua tombol, ikon media sosial, dan angka
+  ringkas yang sesuai isi database
 
 - [ ] Animasi masuk selesai dalam 1,5 detik dan hanya diputar sekali per
   kunjungan
@@ -608,18 +643,20 @@ diputuskan Zulian.
 
 **Yang masih perlu diputuskan**
 
-- [ ] Gaya animasi masuknya seperti apa, misalnya muncul bergantian dari
-  bawah, efek ketik pada nama, atau tirai yang terbuka?
+- [x] Gaya animasi masuknya seperti apa? Diputuskan: panel hitam
+  terangkat, lalu nama muncul huruf demi huruf.
 
-- [ ] Foto mana yang dipakai di hero, dan apakah latarnya dihapus atau
-  dibiarkan?
+- [x] Foto mana yang dipakai di hero, dan apakah latarnya dihapus atau
+  dibiarkan? Diputuskan: foto berjas, berwarna, latar dihapus (lengan
+  kiri yang terpotong di foto asli dilengkapi atas permintaan Zulian).
 
 - [ ] Apa alamat email dan nomor WhatsApp yang ingin ditampilkan?
 
 - [ ] Hosting dan nama domain apa yang dipakai?
 
-- [ ] Apakah sudah ada rancangan tampilan (Figma atau website acuan) dan
-  warna utama?
+- [x] Apakah sudah ada rancangan tampilan (Figma atau website acuan) dan
+  warna utama? Diputuskan: gaya editorial monokrom (abu muda, hitam,
+  putih) dengan satu warna aksen biru #2453D6, font Plus Jakarta Sans.
 
 - [ ] Kategori project apa saja yang dipakai, misalnya Web, AI, dan
   Keamanan?

@@ -27,10 +27,10 @@ $noIndex         = true;
 
 require ROOT_PATH . '/includes/header.php';
 ?>
-<section class="wrap nf">
-  <p class="nf-code" aria-hidden="true">4<span>0</span>4</p>
-  <h1 class="nf-title"><?= e(t('404.title')) ?></h1>
-  <p class="nf-body"><?= e(t('404.body')) ?></p>
-  <a class="btn bg-blue" href="<?= e(lang_url('')) ?>"><?= icon('home') ?><?= e(t('404.back')) ?></a>
+<section class="wrap nf" aria-labelledby="nf-title">
+  <p class="title-xl" aria-hidden="true">404</p>
+  <h1 id="nf-title"><?= e(t('404.title')) ?></h1>
+  <p><?= e(t('404.body')) ?></p>
+  <a class="btn btn-dark" href="<?= e(lang_url('')) ?>"><?= icon('home') ?><?= e(t('404.back')) ?></a>
 </section>
 <?php require ROOT_PATH . '/includes/footer.php'; ?>

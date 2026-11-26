@@ -40,7 +40,7 @@ $role  = tr($project, 'my_role');
 $demo  = safe_url($project['demo_url'] ?? '');
 $repo  = safe_url($project['repo_url'] ?? '');
 $cover = img_set('projects', $project['cover_image']);
-$coverSizes = '(max-width: 1023px) calc(100vw - 56px), 1040px';
+$coverSizes = '(max-width: 767px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 56px), 1180px';
 
 $pagePath        = 'project/' . $slug;
 $pageTitle       = $title;
@@ -58,53 +58,51 @@ require ROOT_PATH . '/includes/header.php';
 
   <article aria-labelledby="project-title">
     <header class="pd-head">
-      <span class="sticker bg-pink" style="--r:-2deg"><?= e(category_label('project_categories', (string) $project['category'])) ?></span>
-      <h1 id="project-title"><?= e($title) ?></h1>
+      <span class="kicker"><?= e(category_label('project_categories', (string) $project['category'])) ?> · <?= (int) $project['year'] ?></span>
+      <h1 class="title-xl" id="project-title"><?= e($title) ?></h1>
       <p class="pd-lead"><?= e(tr($project, 'summary')) ?></p>
       <?php if ($demo !== '' || $repo !== ''): ?>
       <div class="pd-actions">
         <?php if ($demo !== ''): ?>
-        <a class="btn bg-blue" href="<?= e($demo) ?>" target="_blank" rel="noopener"><?= e(t('project.demo')) ?><?= icon('external') ?></a>
+        <a class="btn btn-primary" href="<?= e($demo) ?>" target="_blank" rel="noopener"><?= e(t('project.demo')) ?><?= icon('arrow-ne') ?></a>
         <?php endif; ?>
         <?php if ($repo !== ''): ?>
-        <a class="btn white" href="<?= e($repo) ?>" target="_blank" rel="noopener"><?= icon('github') ?><?= e(t('project.repo')) ?></a>
+        <a class="btn btn-outline" href="<?= e($repo) ?>" target="_blank" rel="noopener"><?= icon('github') ?><?= e(t('project.repo')) ?></a>
         <?php endif; ?>
       </div>
       <?php endif; ?>
     </header>
 
-    <figure class="pd-cover bg-yellow">
+    <figure class="frame pd-cover">
       <?php if ($cover): ?>
       <img src="<?= e($cover['src']) ?>" srcset="<?= e($cover['srcset']) ?>" sizes="<?= e($coverSizes) ?>" width="<?= $cover['w'] ?>" height="<?= $cover['h'] ?>" alt="<?= e(t('project.cover_alt', ['title' => $title])) ?>" fetchpriority="high" decoding="async">
       <?php else: ?>
-      <div class="mini" aria-hidden="true"><b><i></i><i></i><i></i></b><u><i></i><i></i><i></i></u></div>
+      <div class="wire" aria-hidden="true"><b><i></i><i></i><i></i></b><u><i></i><i></i><i></i></u></div>
       <?php endif; ?>
     </figure>
 
     <div class="pd-body">
-      <section class="card box pd-desc" aria-labelledby="about-project">
+      <section class="pd-desc" aria-labelledby="about-project">
         <h2 id="about-project"><?= e(t('project.about')) ?></h2>
         <?= paragraphs(tr($project, 'description')) ?>
       </section>
 
-      <div class="card box pd-info">
-        <dl>
-          <?php if ($role !== ''): ?>
-          <div><dt><?= e(t('project.role')) ?></dt><dd><?= e($role) ?></dd></div>
-          <?php endif; ?>
-          <div><dt><?= e(t('project.year')) ?></dt><dd><?= (int) $project['year'] ?></dd></div>
-          <div><dt><?= e(t('project.category')) ?></dt><dd><?= e(category_label('project_categories', (string) $project['category'])) ?></dd></div>
-          <?php if ($tech): ?>
-          <div><dt><?= e(t('project.tech')) ?></dt><dd>
-            <ul class="tech">
-              <?php foreach ($tech as $name): ?>
-              <li><?= e($name) ?></li>
-              <?php endforeach; ?>
-            </ul>
-          </dd></div>
-          <?php endif; ?>
-        </dl>
-      </div>
+      <dl class="facts">
+        <?php if ($role !== ''): ?>
+        <div><dt><?= e(t('project.role')) ?></dt><dd><?= e($role) ?></dd></div>
+        <?php endif; ?>
+        <div><dt><?= e(t('project.year')) ?></dt><dd><?= (int) $project['year'] ?></dd></div>
+        <div><dt><?= e(t('project.category')) ?></dt><dd><?= e(category_label('project_categories', (string) $project['category'])) ?></dd></div>
+        <?php if ($tech): ?>
+        <div><dt><?= e(t('project.tech')) ?></dt><dd>
+          <ul class="pills">
+            <?php foreach ($tech as $name): ?>
+            <li><?php if ($ti = tech_icon($name)): ?><?= icon($ti) ?><?php endif; ?><?= e($name) ?></li>
+            <?php endforeach; ?>
+          </ul>
+        </dd></div>
+        <?php endif; ?>
+      </dl>
     </div>
 
     <?php if ($gallery): ?>
@@ -113,7 +111,7 @@ require ROOT_PATH . '/includes/header.php';
       <ul class="gallery">
         <?php foreach ($gallery as $g): $alt = tr($g, 'alt'); ?>
         <li>
-          <a href="<?= e(upload_url('projects', $g['file_name'])) ?>" target="_blank" rel="noopener">
+          <a class="frame" href="<?= e(upload_url('projects', $g['file_name'])) ?>" target="_blank" rel="noopener">
             <?= responsive_img('projects', $g['file_name'], $alt, '(max-width: 767px) 50vw, 340px') ?>
             <span class="sr-only"> — <?= e(t('project.open_image')) ?></span>
           </a>

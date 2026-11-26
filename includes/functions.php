@@ -212,18 +212,6 @@ function format_month(?string $value): string
     return $months[(int) date('n', $ts) - 1] . ' ' . date('Y', $ts);
 }
 
-/** Inisial nama untuk logo, misalnya "Zulian Dwi Saputra" → "ZDS". */
-function initials(string $name): string
-{
-    $out = '';
-    foreach (preg_split('/\s+/', trim($name)) ?: [] as $word) {
-        if ($word !== '') {
-            $out .= mb_strtoupper(mb_substr($word, 0, 1));
-        }
-    }
-    return mb_substr($out, 0, 3);
-}
-
 /**
  * Daftar media sosial dari profil yang sudah diisi.
  * Hasil: [['key' => 'github', 'label' => 'GitHub', 'url' => '...'], ...]
@@ -249,13 +237,6 @@ function social_links(array $profile): array
 /* ------------------------------------------------------------------
  * Konten halaman publik
  * ------------------------------------------------------------------ */
-
-/** Judul bagian: kata di dalam [kurung siku] jadi balok warna. Teks tetap diamankan dulu. */
-function hl_title(string $text, string $color = 'yellow'): string
-{
-    $color = in_array($color, ['yellow', 'pink', 'mint', 'blue', 'lav', 'orange'], true) ? $color : 'yellow';
-    return preg_replace('/\[(.+?)\]/', '<span class="hl" style="--c:var(--' . $color . ')">$1</span>', e($text)) ?? e($text);
-}
 
 /** Teks panjang → beberapa <p> (dipisah baris kosong); baris baru di dalamnya jadi <br>. */
 function paragraphs(?string $text): string
@@ -285,7 +266,8 @@ function home_sections(): array
                 (SELECT COUNT(*) FROM projects     WHERE status = 'published' AND is_featured = 1) AS featured,
                 (SELECT COUNT(*) FROM projects     WHERE status = 'published')                    AS projects,
                 (SELECT COUNT(*) FROM experiences  WHERE status = 'published')                    AS experience,
-                (SELECT COUNT(*) FROM achievements WHERE status = 'published')                    AS achievements"
+                (SELECT COUNT(*) FROM achievements WHERE status = 'published' AND type = 'sertifikat') AS certificates,
+                (SELECT COUNT(*) FROM achievements WHERE status = 'published' AND type = 'lomba')      AS competitions"
     );
     $stmt->execute();
     $c = $stmt->fetch();
@@ -295,10 +277,36 @@ function home_sections(): array
         'projects'     => (int) $c['featured'] > 0,
         'all_projects' => (int) $c['projects'] > 0,
         'experience'   => (int) $c['experience'] > 0,
-        'achievements' => (int) $c['achievements'] > 0,
+        'certificates' => (int) $c['certificates'] > 0,
+        'competitions' => (int) $c['competitions'] > 0,
         'contact'      => true,
     ];
     return $sections;
+}
+
+/**
+ * Menu navigasi: [id bagian, label, alamat]. Bagian yang kosong tidak ditampilkan.
+ * Di beranda alamatnya cukup #bagian; di halaman lain menuju beranda#bagian.
+ * "Project" menuju halaman daftar kalau belum ada project unggulan.
+ */
+function nav_items(bool $isHome): array
+{
+    try {
+        $sections = home_sections();
+    } catch (Throwable $e) {
+        // Database bermasalah (misalnya di halaman 404): tampilkan semua menu
+        $sections = array_fill_keys(['about', 'skills', 'projects', 'all_projects', 'experience', 'certificates', 'competitions', 'contact'], true);
+    }
+    $home  = $isHome ? '' : lang_url('');
+    $items = [];
+    foreach (['about', 'skills', 'projects', 'experience', 'certificates', 'competitions', 'contact'] as $id) {
+        if (!empty($sections[$id])) {
+            $items[] = [$id, t('nav.' . $id), $home . '#' . $id];
+        } elseif ($id === 'projects' && !empty($sections['all_projects'])) {
+            $items[] = [$id, t('nav.' . $id), lang_url('projects')];
+        }
+    }
+    return $items;
 }
 
 /** Daftar peran sesuai bahasa (bahasa Inggris kosong → pakai Indonesia). */
@@ -431,10 +439,5 @@ function og_image(string $folder, ?string $file): ?array
     return $w ? ['url' => base_url(ltrim(upload_url($folder, $file), '/')), 'w' => $w, 'h' => $h] : null;
 }
 
-/** Warna kartu bergiliran. */
-function cycle_color(int $i, array $colors = ['yellow', 'pink', 'mint', 'lav', 'blue', 'orange']): string
-{
-    return $colors[$i % count($colors)];
-}
 
 require ROOT_PATH . '/includes/lang.php';

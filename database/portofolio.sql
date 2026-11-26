@@ -58,7 +58,7 @@ CREATE TABLE profile (
   tagline_eng             VARCHAR(255) NULL,
   status_text_ind         VARCHAR(120) NULL,
   status_text_eng         VARCHAR(120) NULL,
-  status_enabled          TINYINT(1)   NOT NULL DEFAULT 1,
+  status_enabled          TINYINT(1)   NOT NULL DEFAULT 1,  -- status_* tidak dipakai lagi oleh desain baru (dibiarkan agar struktur tetap)
   about_ind               TEXT         NOT NULL,
   about_eng               TEXT         NULL,
   photo                   VARCHAR(255) NULL,
@@ -179,7 +179,9 @@ CREATE TABLE experiences (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------
--- 8. achievements: sertifikat, lomba, penghargaan (urut dari tanggal terbaru)
+-- 8. achievements: sertifikat dan lomba (urut dari tanggal terbaru)
+--    Nilai 'penghargaan' tidak dipakai lagi di website maupun admin; tetap ada di ENUM
+--    supaya database lama tidak perlu diubah strukturnya.
 -- ---------------------------------------------------------------------
 CREATE TABLE achievements (
   id             INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -329,5 +331,4 @@ INSERT INTO experiences (type, title_ind, title_eng, organization, location, sta
 -- Sertifikat & lomba CONTOH
 INSERT INTO achievements (type, title_ind, title_eng, issuer, issued_date, result_ind, result_eng, image, credential_url, status) VALUES
   ('lomba',       '[CONTOH] Lomba Desain Web Tingkat Kota', '[SAMPLE] City Web Design Competition', 'Penyelenggara contoh', '2025-05-20', 'Juara 2', '2nd Place', NULL, NULL, 'published'),
-  ('sertifikat',  '[CONTOH] Dasar Pemrograman Web', '[SAMPLE] Web Programming Fundamentals', 'Lembaga kursus contoh', '2025-02-10', 'Lulus', 'Passed', NULL, NULL, 'published'),
-  ('penghargaan', '[CONTOH] Siswa Berprestasi Bidang TIK', '[SAMPLE] Outstanding ICT Student', 'Sekolah contoh', '2024-12-15', 'Terbaik 1', 'Top 1', NULL, NULL, 'published');
+  ('sertifikat',  '[CONTOH] Dasar Pemrograman Web', '[SAMPLE] Web Programming Fundamentals', 'Lembaga kursus contoh', '2025-02-10', 'Lulus', 'Passed', NULL, NULL, 'published');

@@ -26,7 +26,7 @@ $total       = array_sum($perCategory);
 
 $projects = published_projects(false, $category);
 
-$pageTitle       = str_replace(['[', ']'], '', t('projects.page_title'))
+$pageTitle       = t('page.projects')
                  . ($category !== null ? ' · ' . category_label('project_categories', $category) : '');
 $pageDescription = t('page.projects_desc', ['name' => $profile['full_name'] ?? '']);
 $navActive       = 'projects';
@@ -34,11 +34,10 @@ $navActive       = 'projects';
 require ROOT_PATH . '/includes/header.php';
 ?>
 <div class="wrap">
-  <section class="sec" aria-labelledby="page-title">
-    <div class="head">
-      <span class="num"><?= e(mb_strtoupper(t('projects.label'))) ?> · <?= e(t('projects.count', ['n' => count($projects)])) ?></span>
-      <h1 id="page-title"><?= hl_title(t('projects.page_title'), 'yellow') ?></h1>
-      <p><?= e(t('page.projects_desc', ['name' => $profile['full_name'] ?? ''])) ?></p>
+  <section class="page-top" aria-labelledby="page-title">
+    <div class="sec-top">
+      <div><span class="kicker"><?= e(t('projects.page_kicker')) ?></span><h1 class="title-xl" id="page-title"><?= e(t('page.projects')) ?></h1></div>
+      <div class="sec-meta"><span class="count"><?= e(t('projects.count', ['n' => count($projects)])) ?></span></div>
     </div>
 
     <?php if ($total > 0): ?>
@@ -55,15 +54,15 @@ require ROOT_PATH . '/includes/header.php';
     <?php endif; ?>
 
     <?php if ($projects): ?>
-    <ul class="projects">
+    <ul class="works">
       <?php foreach ($projects as $i => $p): ?>
       <?php require ROOT_PATH . '/includes/project_card.php'; ?>
       <?php endforeach; ?>
     </ul>
     <?php else: ?>
-    <div class="card box empty-note">
+    <div class="empty-note">
       <p><?= e($total > 0 ? t('projects.empty') : t('projects.none')) ?></p>
-      <a class="btn white" href="<?= e($total > 0 ? lang_url('projects') : lang_url('')) ?>"><?= e($total > 0 ? t('projects.filter_all') : t('projects.back_home')) ?><?= icon('arrow', 'i nudge') ?></a>
+      <a class="arrow-link" href="<?= e($total > 0 ? lang_url('projects') : lang_url('')) ?>"><?= e($total > 0 ? t('projects.filter_all') : t('projects.back_home')) ?><?= icon('arrow') ?></a>
     </div>
     <?php endif; ?>
   </section>

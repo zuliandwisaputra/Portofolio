@@ -32,13 +32,13 @@ require ROOT_PATH . '/includes/admin_header.php';
 ?>
 <div class="toolbar">
   <p class="muted"><?= e($p['total']) ?> data · diurutkan otomatis dari yang terbaru.</p>
-  <a class="btn bg-mint btn-sm" href="/admin/experiences/create.php"><?= icon('plus') ?>Tambah data</a>
+  <a class="btn btn-primary btn-sm" href="/admin/experiences/create.php"><?= icon('plus') ?>Tambah data</a>
 </div>
 
 <?php if (!$rows): ?>
 <div class="empty card box">
   <p><strong>Belum ada data.</strong> Tambahkan riwayat pendidikan, organisasi, atau pekerjaanmu.</p>
-  <a class="btn bg-mint btn-sm" href="/admin/experiences/create.php"><?= icon('plus') ?>Tambah data</a>
+  <a class="btn btn-primary btn-sm" href="/admin/experiences/create.php"><?= icon('plus') ?>Tambah data</a>
 </div>
 <?php else: ?>
 <div class="table-wrap box">

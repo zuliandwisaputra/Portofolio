@@ -15,7 +15,8 @@ tanpa library animasi. Rincian kebutuhan ada di [PRD.md](PRD.md).
 | 4. CRUD lainnya & profil | Pengalaman & pendidikan (+ foto), sertifikat & lomba, menu Profil, unggah CV | Selesai |
 | 5. Halaman publik | Beranda lengkap, daftar project + saring kategori, detail project + galeri, SEO dasar, sitemap & robots | Selesai |
 | 6. Kontak | Form kontak (CSRF, isian jebakan bot, batas 3 pesan/10 menit), menu Pesan di admin | Selesai |
-| 7. Animasi | Tirai lima warna + animasi masuk hero, angka menghitung naik, efek ketik peran, animasi scroll, navbar menandai bagian aktif | Selesai |
+| 7. Animasi | Animasi masuk hero, angka menghitung naik, efek ketik peran, animasi scroll, navbar menandai bagian aktif | Selesai |
+| Desain ulang | Tampilan editorial monokrom: hero dengan foto tanpa latar di depan nama besar, Sertifikat & Lomba dipisah (website + admin), admin ikut gaya baru | Selesai |
 | 8. Uji & rilis | | Belum |
 
 ## Cara menjalankan di Laragon (Windows)
@@ -65,12 +66,13 @@ index.php, projects.php, project.php, 404.php   halaman publik (beranda, daftar 
 sitemap.php, robots.php                         /sitemap.xml dan /robots.txt untuk mesin pencari (dibuat otomatis)
 contact_send.php                                pemroses form kontak di beranda
 admin/       login.php, logout.php, index.php (dashboard), password.php,
-             projects/, skills/, experiences/, achievements/ (index, create, edit, delete, form),
+             projects/, skills/, experiences/ (index, create, edit, delete, form),
+             achievements/ = menu Sertifikat (?type=sertifikat) dan Lomba (?type=lomba),
              messages/ (index = daftar pesan, view = baca, mark = tandai dibaca, delete = hapus),
              profile.php (data diri, foto hero, CV, media sosial, pengaturan)
 .htaccess                                       alamat rapi (/id/, /en/) dan aturan keamanan
 config/      app.php (pengaturan umum), database.example.php (contoh pengaturan database)
-includes/    functions.php, lang.php, header.php, footer.php, icons.php,
+includes/    functions.php, lang.php, header.php, footer.php, nav_tools.php (bahasa, tema, tombol Menu), icons.php,
              auth.php (login & sesi), csrf.php (token formulir), admin_header.php, admin_footer.php,
              upload.php (unggah & pengecilan gambar), form.php (bantuan formulir & tabel admin),
              project_card.php (kartu project di beranda & daftar project),
@@ -85,29 +87,50 @@ database/    portofolio.sql (tabel + data awal)
 
 | Alamat | Isi |
 |---|---|
-| `/id/` dan `/en/` | Beranda: hero, tentang, skill, project unggulan (maks. 6), pengalaman & pendidikan, sertifikat & lomba, kontak |
+| `/id/` dan `/en/` | Beranda: hero, tentang, skill, project unggulan (maks. 6), pengalaman & pendidikan, sertifikat, lomba, kontak |
 | `/id/projects` | Semua project yang berstatus Tampil, bisa disaring per kategori (`?category=web`) |
 | `/id/project/nama-project` | Detail project: sampul, deskripsi, peran, tahun, teknologi, tautan demo & kode, galeri |
 | `/sitemap.xml`, `/robots.txt` | Untuk mesin pencari; Draf dan panel admin tidak ikut |
 
 - Hanya data berstatus **Tampil** yang muncul. Bagian yang belum punya isi (misalnya belum ada sertifikat) disembunyikan
-  beserta menunya, dan nomor bagian menyesuaikan.
+  beserta menunya.
 - Sertifikat: 6 pertama tampil, sisanya muncul lewat tombol *Tampilkan lebih banyak*.
-- Statistik hero dihitung otomatis: jumlah project, sertifikat, dan lomba (penghargaan tidak dihitung).
+- Lomba tampil sebagai daftar baris: hasil (kosong = "Peserta"), nama lomba, penyelenggara, bulan, tautan *Bukti* dan *Foto*.
+- Statistik hero dihitung otomatis: jumlah project, sertifikat, dan lomba.
+- Jenis lama **penghargaan** tidak dipakai lagi. Kalau databasemu masih punya data berjenis ini, data itu tidak tampil
+  di website dan diberi tanda merah di menu admin **Lomba**: ubah jenisnya jadi Lomba/Sertifikat, atau hapus.
 - Tombol *Unduh CV* hanya muncul kalau CV sudah diunggah. Di versi Inggris, kalau CV Inggris kosong dipakai CV Indonesia.
 - Tombol WhatsApp hanya muncul kalau nomor diisi di menu Profil. Kosongkan supaya tidak tampil (saat ini kosong).
+
+## Tampilan
+
+- Gaya editorial monokrom: latar abu muda, teks hitam, satu warna aksen biru. Tema gelap memakai warna yang sama tapi dibalik.
+- Font **Plus Jakarta Sans** (satu-satunya font, disimpan di `assets/fonts/`, tidak memanggil Google Fonts).
+- **Hero**: bingkai bertepi hitam. Nama besar berada di belakang foto; huruf yang tertutup tubuh tampil samar
+  (lapisan `.ghost` memakai foto yang sama sebagai *mask*). Menu, ikon media sosial (kiri atas), bahasa, dan tema
+  ada di dalam bingkai. Setelah bingkai digulir lewat, navbar melayang turun dari atas.
+- Layar 899 px ke bawah: menu dilipat ke tombol **Menu**. Tanpa JavaScript, tautan menu tampil sebagai baris yang bisa digeser.
+- Footer: nama lengkap besar yang selalu muat utuh di lebar layar mana pun.
+
+### Foto hero tanpa latar
+
+1. Hapus latar fotomu dulu (misalnya dengan fitur hapus latar di HP atau aplikasi pengedit foto), simpan sebagai **PNG** atau **WebP**.
+2. Ukuran file maksimal 2 MB. Foto setengah badan, kepala tidak terlalu dekat ke tepi atas.
+3. Panel admin → **Profil** → **Foto hero** → pilih file → **Simpan**.
+4. Foto disimpan ulang sebagai WebP 1200 px (plus 600 px untuk HP), latarnya tetap transparan.
+   Foto berlatar (JPG) tetap bisa dipakai, tetapi latarnya ikut tampil dan efek nama di belakang tubuh hilang.
 
 ## Animasi
 
 | Animasi | Kapan | Keterangan |
 |---|---|---|
-| Animasi masuk | Beranda, sekali per kunjungan | Tirai lima warna tersingkap, lalu badge, nama (huruf demi huruf), peran, tombol, foto, dan angka muncul bergantian. Selesai dalam ±1,4 detik. Angka ringkas menghitung naik dari 0. |
+| Animasi masuk | Beranda, sekali per kunjungan | Panel hitam berisi nama terangkat, lalu nama muncul huruf demi huruf, disusul foto, menu, peran, dan baris tombol. Selesai dalam ±1,4 detik. Angka ringkas menghitung naik dari 0. |
 | Efek ketik | Beranda | Peran di hero berganti-ganti seperti diketik. Daftarnya dari menu Profil → Daftar peran. |
 | Animasi scroll | Semua halaman publik | Tiap bagian muncul saat digulir ke layar: judul lebih dulu, lalu kartu berurutan. Tiap elemen hanya sekali. |
-| Navbar aktif | Beranda | Menu di navbar menandai bagian yang sedang dibaca. |
-| Efek hover | Semua halaman | Kartu dan tombol sedikit terangkat saat disentuh kursor. |
+| Navbar melayang & aktif | Beranda | Navbar turun setelah bingkai hero digulir lewat, dan menandai bagian yang sedang dibaca. |
+| Efek hover | Semua halaman | Gambar kartu project dan tombol sedikit terangkat saat disentuh kursor. |
 
-- Yang dianimasikan hanya posisi dan transparansi, jadi tata letak tidak bergeser. Durasi tiap gerakan 0,45–0,6 detik.
+- Yang dianimasikan hanya posisi dan transparansi, jadi tata letak tidak bergeser. Durasi tiap gerakan 0,3–0,6 detik.
 - **Kurangi gerakan** (pengaturan perangkat) aktif: tidak ada animasi, semua isi langsung tampil, hanya peran pertama.
 - **JavaScript mati**: tidak ada yang disembunyikan, semua isi tetap terlihat.
 - **Mematikan animasi masuk**: menu Profil → hilangkan centang *Animasi masuk aktif*. Animasi scroll dan efek ketik tetap berjalan.
@@ -131,11 +154,12 @@ Selama gambar belum diunggah, website menampilkan placeholder bergambar (bukan f
 
 | Gambar | Menu admin | Disimpan di folder | Placeholder |
 |---|---|---|---|
-| Foto hero (foto diri) | Profil → Foto hero | `uploads/profile/` | kotak ungu berisi inisial "ZDS" |
-| Sampul project | Project → Ubah → Gambar sampul | `uploads/projects/` | gambar jendela browser warna-warni |
+| Foto hero (foto diri, sebaiknya tanpa latar) | Profil → Foto hero | `uploads/profile/` | bingkai abu berisi nama besar saja |
+| Sampul project | Project → Ubah → Gambar sampul | `uploads/projects/` | gambar jendela browser abu-abu |
 | Galeri project (maks. 8) | Project → Ubah → Galeri | `uploads/projects/` | galeri tidak ditampilkan |
 | Foto pengalaman/pendidikan | Pengalaman → Ubah → Foto | `uploads/experiences/` | tidak ada foto |
-| Gambar sertifikat/lomba | Sertifikat → Ubah → Gambar | `uploads/achievements/` | kertas dengan ikon |
+| Gambar sertifikat | Sertifikat → Ubah → Gambar sertifikat | `uploads/achievements/` | kertas dengan garis |
+| Foto lomba | Lomba → Ubah → Foto lomba | `uploads/achievements/` | tautan *Foto* tidak ditampilkan |
 | CV (PDF) | Profil → CV | `uploads/cv/` | tombol Unduh CV disembunyikan |
 
 Nama file dibuat acak oleh sistem, jadi nama file aslimu bebas.
@@ -145,7 +169,7 @@ Nama file dibuat acak oleh sistem, jadi nama file aslimu bebas.
 - Format JPG, PNG, atau WebP, maksimal 2 MB per file. Isi file diperiksa, bukan hanya namanya.
 - Gambar disimpan ulang sebagai WebP dengan nama acak: versi besar (lebar maks. 1600 px) dan versi kecil 600 px.
 - Galeri project maksimal 8 gambar; teks alt dibuat otomatis dari judul dan bisa diubah.
-- Foto hero disimpan 800 px + 400 px. Foto pengalaman dan gambar sertifikat 1600 px + 600 px.
+- Foto hero disimpan 1200 px + 600 px (latar transparan tetap transparan). Foto pengalaman, gambar sertifikat, dan foto lomba 1600 px + 600 px.
 - CV: PDF maksimal 5 MB, satu file per bahasa (isi file harus benar-benar PDF).
 - Batas unggah PHP dinaikkan lewat `.htaccess` (Laragon/Apache) dan `.user.ini` (hosting PHP-FPM).
 - Kalau muncul pesan "folder tidak bisa ditulis" di hosting, beri izin tulis (755) ke folder `uploads/`.
@@ -160,5 +184,5 @@ Nama file dibuat acak oleh sistem, jadi nama file aslimu bebas.
 
 ## Lisensi pihak ketiga
 
-- Font **Public Sans** dan **Lexend Mega**: SIL Open Font License 1.1 (`assets/fonts/OFL-*.txt`).
+- Font **Plus Jakarta Sans**: SIL Open Font License 1.1 (`assets/fonts/OFL-PlusJakartaSans.txt`).
 - Ikon **Tabler Icons**: MIT (`assets/img/LICENSE-tabler-icons.txt`).

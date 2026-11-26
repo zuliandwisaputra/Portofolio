@@ -135,7 +135,7 @@ function skill_form(array $d, array $errors, string $action, string $submitLabel
 
       <div class="form-actions">
         <a class="btn white" href="/admin/skills/">Batal</a>
-        <button class="btn bg-blue" type="submit"><?= icon('check') ?><?= e($submitLabel) ?></button>
+        <button class="btn btn-primary" type="submit"><?= icon('check') ?><?= e($submitLabel) ?></button>
       </div>
     </form>
     <?php

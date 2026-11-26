@@ -1,12 +1,14 @@
 /*
- * Animasi halaman publik (Tahap 7). JavaScript biasa, tanpa library, di bawah 10 KB.
+ * Animasi halaman publik. JavaScript biasa, tanpa library, di bawah 10 KB.
  *
  * 1. Animasi masuk beranda. Gerakannya ditulis di CSS (kelas .intro, dipasang skrip kecil
  *    di <head> sekali per kunjungan). Di sini: angka ringkas menghitung naik dari nol,
  *    lalu kelas .intro dibersihkan setelah selesai.
- * 2. Efek ketik pada peran di hero (daftar peran dari atribut data-roles).
- * 3. Animasi scroll: tiap elemen muncul sekali saat masuk layar, judul lebih dulu lalu isinya.
- * 4. Navbar menandai bagian yang sedang dibaca (beranda).
+ * 2. Efek ketik pada peran di hero (daftar peran dari atribut data-roles). Semua salinan
+ *    teks peran (.typed: hitam, samar di atas foto, dan versi HP) ikut berubah bersamaan.
+ * 3. Animasi scroll: tiap elemen muncul sekali saat masuk layar.
+ * 4. Navbar melayang di beranda: baru turun setelah menu di dalam bingkai hero digulir lewat.
+ * 5. Navbar menandai bagian yang sedang dibaca (beranda).
  *
  * "Kurangi gerakan" aktif → 1–3 tidak dijalankan: isi langsung tampil, hanya peran pertama.
  * Skrip gagal dimuat → tidak ada yang disembunyikan, karena kelas .rv dipasang dari sini.
@@ -23,7 +25,7 @@
 
   /* ---------- 1. Animasi masuk: angka menghitung naik ---------- */
   if (intro) {
-    var COUNT_BEGIN = 750, COUNT_MS = 650;               // mulai setelah kotak angka muncul
+    var COUNT_BEGIN = 820, COUNT_MS = 500;               // mulai setelah baris bawah hero muncul
     document.querySelectorAll('.stats [data-count]').forEach(function (el) {
       var target = parseInt(el.getAttribute('data-count'), 10) || 0;
       if (sinceIntro() >= COUNT_BEGIN + COUNT_MS) return; // skrip terlambat dimuat: biarkan angka akhir
@@ -38,19 +40,20 @@
   }
 
   /* ---------- 2. Efek ketik pada peran ---------- */
-  var role = document.querySelector('.hero-role[data-roles]');
-  var typed = role && role.querySelector('.typed');
-  if (typed && !reduce) {
+  var hero = document.querySelector('.hero[data-roles]');
+  var typedEls = document.querySelectorAll('.hero .typed');
+  if (hero && typedEls.length && !reduce) {
     var roles = [];
-    try { roles = JSON.parse(role.getAttribute('data-roles')) || []; } catch (e) { roles = []; }
+    try { roles = JSON.parse(hero.getAttribute('data-roles')) || []; } catch (e) { roles = []; }
     roles = roles.map(function (r) { return Array.from(String(r)); }).filter(function (r) { return r.length; });
     if (roles.length > 1) {
+      var setRole = function (text) { typedEls.forEach(function (el) { el.textContent = text; }); };
       var r = 0, i = roles[0].length, deleting = false;
       var tick = function () {
         if (!deleting && i >= roles[r].length) { deleting = true; setTimeout(tick, 1800); return; }
         if (deleting && i <= 0) { deleting = false; r = (r + 1) % roles.length; setTimeout(tick, 300); return; }
         i += deleting ? -1 : 1;
-        typed.textContent = roles[r].slice(0, i).join('') || '​'; // spasi tak terlihat: tinggi kotak tetap
+        setRole(roles[r].slice(0, i).join('') || '​'); // spasi tak terlihat: tinggi baris tetap
         setTimeout(tick, deleting ? 35 : 70);
       };
       setTimeout(tick, intro ? Math.max(0, INTRO_MS - sinceIntro()) + 300 : 1200);
@@ -58,18 +61,11 @@
   }
 
   /* ---------- 3. Animasi scroll ---------- */
-  // [elemen, arah]  '' = naik dari bawah, rv-l = dari kiri, rv-r = dari kanan
-  var REVEAL = [
-    ['.sec .head', ''], ['.head-row > .btn', 'rv-r'],
-    ['.about > .card', 'rv-l'], ['.about > .term', 'rv-r'],
-    ['.skill', ''], ['.projects > li', ''],
-    ['.jtitle', 'rv-l'], ['.tl > li', 'rv-l'],
-    ['.certs > li', ''], ['#achievements .center', ''],
-    ['.contact-l', 'rv-l'], ['.c-form', 'rv-r'],
-    ['.filters', ''], ['.empty-note', ''],
-    ['.pd-cover', ''], ['.pd-body > *', ''], ['.pd-gallery h2', ''], ['.gallery > li', ''],
-    ['.foot-top', ''], ['.foot-big', ''], ['.foot-bottom', '']
-  ];
+  // Judul raksasa (.big) naik sedikit lebih jauh daripada isi biasa.
+  var REVEAL = '.sec-top, .statement, .about-text, .facts, .index > li, .works > li, .group-head, .rows > li,' +
+    ' .certs > li, .more, .awards > li, .contact, .page-top, .filters, .empty-note,' +
+    ' .pd-cover, .pd-body > *, .pd-gallery h2, .gallery > li, .foot-top, .foot-name, .foot-bottom';
+  var BIG = '.sec-top, .statement, .page-top, .foot-name';
 
   if (!reduce && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -85,23 +81,39 @@
       });
     }, { rootMargin: '0px 0px -8% 0px' });
 
-    var seen = [];
-    REVEAL.forEach(function (item) {
-      document.querySelectorAll(item[0]).forEach(function (el) {
-        if (seen.indexOf(el) > -1) return;
-        seen.push(el);
-        var box = el.getBoundingClientRect();
-        // Yang sudah terlihat saat halaman dibuka tidak disembunyikan (tidak berkedip)
-        if (box.height > 0 && box.top < window.innerHeight) return;
-        el.classList.add('rv');
-        if (item[1]) el.classList.add(item[1]);
-        io.observe(el);
-      });
+    document.querySelectorAll(REVEAL).forEach(function (el) {
+      var box = el.getBoundingClientRect();
+      // Yang sudah terlihat saat halaman dibuka tidak disembunyikan (tidak berkedip)
+      if (box.height > 0 && box.top < window.innerHeight) return;
+      el.classList.add('rv');
+      if (el.matches(BIG)) el.classList.add('big');
+      io.observe(el);
     });
   }
 
-  /* ---------- 4. Navbar menandai bagian yang sedang dibaca ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll('#nav-links a[href^="#"]'));
+  /* ---------- 4. Navbar melayang (beranda) ---------- */
+  var floatNav = document.querySelector('.nav.is-floating');
+  var stageTop = document.querySelector('.stage-top');
+  if (floatNav) {
+    if (stageTop && 'IntersectionObserver' in window) {
+      var navIo = new IntersectionObserver(function (entries) {
+        var e = entries[0];
+        // Muncul hanya kalau menu di bingkai hero sudah lewat ke atas (bukan saat masih di bawah layar)
+        var show = !e.isIntersecting && e.boundingClientRect.top < (e.rootBounds ? e.rootBounds.top : 0);
+        floatNav.classList.toggle('is-shown', show);
+        if (!show) {                                     // tutup panel menu navbar melayang saat ia naik
+          var pill = floatNav.querySelector('.menu-pill[aria-expanded="true"]');
+          if (pill) pill.click();
+        }
+      }, { rootMargin: '-64px 0px 0px 0px' });         // setinggi navbar melayang
+      navIo.observe(stageTop);
+    } else {
+      floatNav.classList.add('is-shown');
+    }
+  }
+
+  /* ---------- 5. Navbar menandai bagian yang sedang dibaca ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.links a[href^="#"], .menu-panel a[href^="#"]'));
   if (links.length && 'IntersectionObserver' in window) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {

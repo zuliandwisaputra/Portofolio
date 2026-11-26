@@ -56,13 +56,13 @@ require ROOT_PATH . '/includes/admin_header.php';
   <p class="muted"><?= e($p['total']) ?> project · <?= e((int) $counts['featured_live']) ?> unggulan yang terbit
     <?php if ((int) $counts['featured_live'] > 6): ?><br><strong>Beranda hanya menampilkan 6 project unggulan pertama (menurut urutan).</strong><?php endif; ?>
   </p>
-  <a class="btn bg-mint btn-sm" href="/admin/projects/create.php"><?= icon('plus') ?>Tambah project</a>
+  <a class="btn btn-primary btn-sm" href="/admin/projects/create.php"><?= icon('plus') ?>Tambah project</a>
 </div>
 
 <?php if (!$projects): ?>
 <div class="empty card box">
   <p><strong>Belum ada project.</strong> Tambahkan karya pertamamu lengkap dengan gambar dan teknologinya.</p>
-  <a class="btn bg-mint btn-sm" href="/admin/projects/create.php"><?= icon('plus') ?>Tambah project</a>
+  <a class="btn btn-primary btn-sm" href="/admin/projects/create.php"><?= icon('plus') ?>Tambah project</a>
 </div>
 <?php else: ?>
 <div class="table-wrap box">

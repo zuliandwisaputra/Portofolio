@@ -34,7 +34,7 @@ require ROOT_PATH . '/includes/admin_header.php';
   <div class="msg-body"><?= nl2br(e($row['body']), false) ?></div>
 
   <div class="msg-actions">
-    <a class="btn bg-mint btn-sm" href="<?= e(reply_link($row)) ?>"><?= icon('reply') ?>Balas lewat email</a>
+    <a class="btn btn-primary btn-sm" href="<?= e(reply_link($row)) ?>"><?= icon('reply') ?>Balas lewat email</a>
     <form method="post" action="/admin/messages/mark.php">
       <?= csrf_field() ?>
       <input type="hidden" name="id" value="<?= e($row['id']) ?>">
@@ -43,7 +43,7 @@ require ROOT_PATH . '/includes/admin_header.php';
       <button class="btn white btn-sm" type="submit"><?= icon('mail') ?>Tandai belum dibaca</button>
       <?php else: ?>
       <input type="hidden" name="mark" value="read">
-      <button class="btn bg-yellow btn-sm" type="submit"><?= icon('check') ?>Tandai sudah dibaca</button>
+      <button class="btn white btn-sm" type="submit"><?= icon('check') ?>Tandai sudah dibaca</button>
       <?php endif; ?>
     </form>
     <a class="btn btn-danger btn-sm" href="/admin/messages/delete.php?id=<?= e($row['id']) ?>"><?= icon('trash') ?>Hapus</a>

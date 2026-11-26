@@ -30,13 +30,13 @@ require ROOT_PATH . '/includes/admin_header.php';
 ?>
 <div class="toolbar">
   <p class="muted"><?= e($p['total']) ?> skill. Skill juga dipakai sebagai pilihan teknologi di project.</p>
-  <a class="btn bg-mint btn-sm" href="/admin/skills/create.php"><?= icon('plus') ?>Tambah skill</a>
+  <a class="btn btn-primary btn-sm" href="/admin/skills/create.php"><?= icon('plus') ?>Tambah skill</a>
 </div>
 
 <?php if (!$skills): ?>
 <div class="empty card box">
   <p><strong>Belum ada skill.</strong> Tambahkan skill pertamamu, misalnya PHP atau Figma.</p>
-  <a class="btn bg-mint btn-sm" href="/admin/skills/create.php"><?= icon('plus') ?>Tambah skill</a>
+  <a class="btn btn-primary btn-sm" href="/admin/skills/create.php"><?= icon('plus') ?>Tambah skill</a>
 </div>
 <?php else: ?>
 <div class="table-wrap box">

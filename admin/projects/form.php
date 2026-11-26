@@ -501,7 +501,7 @@ function project_form(array $d, array $errors, string $action, string $submitLab
 
       <div class="form-actions form-actions-sticky">
         <a class="btn white" href="/admin/projects/">Batal</a>
-        <button class="btn bg-blue" type="submit"><?= icon('check') ?><?= e($submitLabel) ?></button>
+        <button class="btn btn-primary" type="submit"><?= icon('check') ?><?= e($submitLabel) ?></button>
       </div>
     </form>
     <?php

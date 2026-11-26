@@ -1,6 +1,6 @@
 <?php
 /**
- * Tambah sertifikat / lomba.
+ * Tambah sertifikat (?type=sertifikat) atau lomba (?type=lomba).
  */
 
 require dirname(__DIR__, 2) . '/includes/functions.php';
@@ -10,7 +10,8 @@ require ROOT_PATH . '/includes/upload.php';
 require __DIR__ . '/form.php';
 
 $admin  = require_admin();
-$data   = achievement_defaults();
+$type   = achievement_type_from_query();
+$data   = achievement_defaults($type);
 $errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -23,18 +24,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             achievement_save($data, null, $image);
             flash('success', '"' . $data['title_ind'] . '" berhasil ditambahkan.');
-            redirect('/admin/achievements/');
+            redirect(achievement_list_url($data['type']));
         } catch (Throwable $e) {
             $errors['_save'] = save_error('Data gagal disimpan karena kesalahan server. Coba lagi.', $e);
         }
     }
 }
 
-$pageTitle  = 'Tambah sertifikat & lomba';
-$activeMenu = 'achievements';
+// Menu & judul mengikuti jenis yang dipilih (bisa berubah kalau jenis diganti di formulir)
+$pageType   = isset(ACHIEVEMENT_TYPES[$data['type']]) ? $data['type'] : $type;
+$pageTitle  = 'Tambah ' . mb_strtolower(ACHIEVEMENT_TYPES[$pageType]);
+$activeMenu = ACHIEVEMENT_MENU[$pageType];
 require ROOT_PATH . '/includes/admin_header.php';
 ?>
-<p class="crumbs"><a href="/admin/achievements/">Sertifikat & lomba</a> <span aria-hidden="true">/</span> Tambah</p>
+<p class="crumbs"><a href="<?= e(achievement_list_url($pageType)) ?>"><?= e(ACHIEVEMENT_TYPES[$pageType]) ?></a> <span aria-hidden="true">/</span> Tambah</p>
 <?= error_summary($errors, 'Data belum tersimpan.') ?>
-<?php achievement_form($data, $errors, '/admin/achievements/create.php', 'Simpan', null); ?>
+<?php achievement_form($data, $errors, '/admin/achievements/create.php?type=' . $pageType, 'Simpan', null); ?>
 <?php require ROOT_PATH . '/includes/admin_footer.php'; ?>

@@ -103,7 +103,7 @@ require ROOT_PATH . '/includes/admin_header.php';
     </div>
     <?php endforeach; ?>
 
-    <button class="btn bg-blue" type="submit"><?= icon('key') ?>Simpan password baru</button>
+    <button class="btn btn-primary" type="submit"><?= icon('key') ?>Simpan password baru</button>
   </form>
 </div>
 <?php require ROOT_PATH . '/includes/admin_footer.php'; ?>

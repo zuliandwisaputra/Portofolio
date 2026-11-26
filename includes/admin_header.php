@@ -25,12 +25,14 @@ $stmt->execute();
 $unreadMessages = (int) $stmt->fetchColumn();
 
 // [kunci, label, alamat, ikon, tahap selesai]  (alamat null = belum dibuat)
+// Variabel perulangan diberi awalan $m supaya tidak menimpa variabel halaman.
 $menu = [
     ['dashboard',    'Dashboard',                '/admin/',                   'dashboard', null],
     ['projects',     'Project',                  '/admin/projects/',          'folder',    null],
     ['skills',       'Skill',                    '/admin/skills/',            'tools',     null],
     ['experiences',  'Pengalaman & pendidikan',  '/admin/experiences/',       'school',    null],
-    ['achievements', 'Sertifikat & lomba',       '/admin/achievements/',      'award',     null],
+    ['certificates', 'Sertifikat',               '/admin/achievements/?type=sertifikat', 'cert',   null],
+    ['competitions', 'Lomba',                    '/admin/achievements/?type=lomba',      'trophy', null],
     ['messages',     'Pesan',                    '/admin/messages/',          'inbox',     null],
     ['profile',      'Profil',                   '/admin/profile.php',        'user',      null],
     ['password',     'Ganti password',           '/admin/password.php',       'key',       null],
@@ -43,7 +45,7 @@ $menu = [
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title><?= e($pageTitle) ?> · Panel admin</title>
-  <link rel="preload" href="/assets/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
   <link rel="stylesheet" href="<?= e(asset('css/admin.css')) ?>">
   <script>
@@ -65,7 +67,7 @@ $menu = [
 <div class="admin-shell">
   <aside class="side">
     <div class="side-top">
-      <a class="brand" href="/admin/"><b aria-hidden="true">ZDS.</b><span>Panel admin</span></a>
+      <a class="brand" href="/admin/"><span>Panel admin</span></a>
       <button class="ibtn white menu-btn" type="button" aria-controls="nav-links" aria-expanded="false"
               aria-label="Buka menu admin" data-label-open="Buka menu admin" data-label-close="Tutup menu admin">
         <?= icon('menu', 'i i-menu') ?><?= icon('x', 'i i-close') ?>
@@ -74,12 +76,12 @@ $menu = [
 
     <nav class="side-nav" id="nav-links" aria-label="Menu admin">
       <ul>
-        <?php foreach ($menu as [$key, $label, $url, $ico, $stage]): ?>
+        <?php foreach ($menu as [$mKey, $mLabel, $mUrl, $mIcon, $mStage]): ?>
         <li>
-          <?php if ($url !== null): ?>
-          <a href="<?= e($url) ?>" <?= $key === $activeMenu ? 'aria-current="page"' : '' ?>><?= icon($ico) ?><span><?= e($label) ?></span><?php if ($key === 'messages' && $unreadMessages > 0): ?><em class="nav-badge"><?= e($unreadMessages) ?><span class="sr-only"> belum dibaca</span></em><?php endif; ?></a>
+          <?php if ($mUrl !== null): ?>
+          <a href="<?= e($mUrl) ?>" <?= $mKey === $activeMenu ? 'aria-current="page"' : '' ?>><?= icon($mIcon) ?><span><?= e($mLabel) ?></span><?php if ($mKey === 'messages' && $unreadMessages > 0): ?><em class="nav-badge"><?= e($unreadMessages) ?><span class="sr-only"> belum dibaca</span></em><?php endif; ?></a>
           <?php else: ?>
-          <span class="soon" aria-disabled="true"><?= icon($ico) ?><span><?= e($label) ?></span><em><?= e($stage) ?></em></span>
+          <span class="soon" aria-disabled="true"><?= icon($mIcon) ?><span><?= e($mLabel) ?></span><em><?= e($mStage) ?></em></span>
           <?php endif; ?>
         </li>
         <?php endforeach; ?>

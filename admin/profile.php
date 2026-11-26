@@ -28,7 +28,9 @@ function role_lines(string $text): array
 }
 
 $text = fn (string $key): string => trim((string) ($_POST[$key] ?? ''));
-$fields = ['full_name', 'roles_ind', 'roles_eng', 'tagline_ind', 'tagline_eng', 'status_text_ind', 'status_text_eng',
+// Kolom status_text_* dan status_enabled masih ada di database, tetapi badge status tidak dipakai
+// lagi di desain baru, jadi tidak ditampilkan di formulir dan tidak diubah di sini.
+$fields = ['full_name', 'roles_ind', 'roles_eng', 'tagline_ind', 'tagline_eng',
     'about_ind', 'about_eng', 'email', 'whatsapp', 'github_url', 'linkedin_url', 'instagram_url', 'tiktok_url',
     'meta_desc_ind', 'meta_desc_eng'];
 
@@ -36,7 +38,6 @@ $data = [];
 foreach ($fields as $f) {
     $data[$f] = (string) ($profile[$f] ?? '');
 }
-$data['status_enabled']          = (int) $profile['status_enabled'];
 $data['intro_animation_enabled'] = (int) $profile['intro_animation_enabled'];
 $remove = ['photo' => false, 'cv_ind' => false, 'cv_eng' => false];
 $errors = [];
@@ -46,7 +47,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($fields as $f) {
         $data[$f] = $text($f);
     }
-    $data['status_enabled']          = empty($_POST['status_enabled']) ? 0 : 1;
     $data['intro_animation_enabled'] = empty($_POST['intro_animation_enabled']) ? 0 : 1;
     foreach ($remove as $key => $_) {
         $remove[$key] = !empty($_POST['remove_' . $key]);
@@ -61,8 +61,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'full_name'       => ['nama lengkap', 100, true],
         'tagline_ind'     => ['tagline (Indonesia)', 255, true],
         'tagline_eng'     => ['Tagline (Inggris)', 255, false],
-        'status_text_ind' => ['teks badge status (Indonesia)', 120, (bool) $data['status_enabled']],
-        'status_text_eng' => ['Teks badge status (Inggris)', 120, false],
         'about_ind'       => ['teks Tentang (Indonesia)', 5000, true],
         'about_eng'       => ['Teks Tentang (Inggris)', 5000, false],
         'meta_desc_ind'   => ['deskripsi mesin pencari (Indonesia)', 160, true],
@@ -116,7 +114,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $newValues = ['photo' => $profile['photo'], 'cv_ind' => $profile['cv_ind'], 'cv_eng' => $profile['cv_eng']];
         try {
             if ($files['photo']) {
-                $savedNow[] = ['photo', $newValues['photo'] = save_image($files['photo'], PROFILE_PHOTO_FOLDER, 800, 400)];
+                $savedNow[] = ['photo', $newValues['photo'] = save_image($files['photo'], PROFILE_PHOTO_FOLDER, 1200, 600)];
                 $deleteAfter[] = ['photo', $profile['photo']];
             } elseif ($remove['photo']) {
                 $deleteAfter[] = ['photo', $profile['photo']];
@@ -135,14 +133,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $nullable = fn (string $v): ?string => $v === '' ? null : $v;
             db()->prepare(
                 'UPDATE profile SET full_name = ?, roles_ind = ?, roles_eng = ?, tagline_ind = ?, tagline_eng = ?,
-                        status_text_ind = ?, status_text_eng = ?, status_enabled = ?, about_ind = ?, about_eng = ?,
+                        about_ind = ?, about_eng = ?,
                         photo = ?, cv_ind = ?, cv_eng = ?, email = ?, whatsapp = ?,
                         github_url = ?, linkedin_url = ?, instagram_url = ?, tiktok_url = ?,
                         meta_desc_ind = ?, meta_desc_eng = ?, intro_animation_enabled = ?
                   WHERE id = 1'
             )->execute([
                 $data['full_name'], $data['roles_ind'], $nullable($data['roles_eng']), $data['tagline_ind'], $nullable($data['tagline_eng']),
-                $nullable($data['status_text_ind']), $nullable($data['status_text_eng']), $data['status_enabled'],
                 $data['about_ind'], $nullable($data['about_eng']),
                 $newValues['photo'], $newValues['cv_ind'], $newValues['cv_eng'],
                 $nullable($data['email']), $nullable($data['whatsapp']),
@@ -229,12 +226,7 @@ require ROOT_PATH . '/includes/admin_header.php';
       </div>
       <?php endforeach; ?>
     </div>
-    <?php bilingual_field($data, $errors, 'tagline', 'Tagline', 'Tagline', 255, true, false, 'Satu kalimat di bawah peran.'); ?>
-    <div class="field">
-      <span class="label">Badge status</span>
-      <label class="choice"><input type="checkbox" name="status_enabled" value="1" <?= $data['status_enabled'] ? 'checked' : '' ?>> Tampilkan badge di atas nama</label>
-    </div>
-    <?php bilingual_field($data, $errors, 'status_text', 'Teks badge', 'Badge text', 120, (bool) $data['status_enabled'], false, 'Contoh: Terbuka untuk magang & freelance.'); ?>
+    <?php bilingual_field($data, $errors, 'tagline', 'Tagline', 'Tagline', 255, true, false, 'Satu kalimat di bawah foto, di samping tombol.'); ?>
   </section>
 
   <section class="panel card box" aria-labelledby="sec-about">
@@ -245,7 +237,7 @@ require ROOT_PATH . '/includes/admin_header.php';
   <section class="panel card box" aria-labelledby="sec-photo">
     <h2 class="panel-title" id="sec-photo"><?= icon('photo') ?>Foto hero</h2>
     <?php image_field($errors, 'photo', 'Foto hero', PROFILE_PHOTO_FOLDER, $profile['photo'], $remove['photo'],
-        'Foto setengah badan, tegak (rasio 4:5). Paling bagus PNG dengan latar dihapus. JPG, PNG, atau WebP, maksimal 2 MB; disimpan otomatis 800 px (WebP).'); ?>
+        'Foto setengah badan dengan latar sudah dihapus (PNG atau WebP transparan), supaya nama besar tampil di belakang tubuh. Maksimal 2 MB; disimpan otomatis lebar 1200 px (WebP). Foto berlatar (JPG) tetap bisa, tetapi latarnya ikut tampil.'); ?>
   </section>
 
   <section class="panel card box" aria-labelledby="sec-cv">
@@ -284,7 +276,7 @@ require ROOT_PATH . '/includes/admin_header.php';
 
   <div class="form-actions form-actions-sticky">
     <a class="btn white" href="/admin/">Batal</a>
-    <button class="btn bg-blue" type="submit"><?= icon('check') ?>Simpan profil</button>
+    <button class="btn btn-primary" type="submit"><?= icon('check') ?>Simpan profil</button>
   </div>
 </form>
 <?php require ROOT_PATH . '/includes/admin_footer.php'; ?>

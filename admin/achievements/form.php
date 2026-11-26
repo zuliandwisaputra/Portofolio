@@ -1,7 +1,10 @@
 <?php
 /**
- * Bagian bersama untuk tambah & ubah sertifikat/lomba/penghargaan.
- * File ini tidak bisa dibuka langsung; dipanggil dari create.php dan edit.php.
+ * Bagian bersama untuk daftar, tambah, ubah, dan hapus sertifikat atau lomba.
+ * Keduanya disimpan di tabel achievements (kolom type), tetapi di menu admin dipisah:
+ *   /admin/achievements/?type=sertifikat  → menu "Sertifikat"
+ *   /admin/achievements/?type=lomba       → menu "Lomba"
+ * File ini tidak bisa dibuka langsung.
  */
 
 if (!defined('ROOT_PATH')) {
@@ -9,13 +12,37 @@ if (!defined('ROOT_PATH')) {
     exit;
 }
 
-const ACHIEVEMENT_TYPES = ['sertifikat' => 'Sertifikat', 'lomba' => 'Lomba', 'penghargaan' => 'Penghargaan'];
+const ACHIEVEMENT_TYPES = ['sertifikat' => 'Sertifikat', 'lomba' => 'Lomba'];
+// Jenis "penghargaan" tidak dipakai lagi (tidak tampil di website). Nilainya masih ada di database
+// supaya struktur tabel tidak berubah; data lama berjenis ini muncul di menu Lomba untuk diubah atau dihapus.
+const ACHIEVEMENT_LEGACY_TYPE = 'penghargaan';
+// Kunci menu admin untuk tiap jenis (lihat includes/admin_header.php)
+const ACHIEVEMENT_MENU = ['sertifikat' => 'certificates', 'lomba' => 'competitions'];
 const UPLOAD_FOLDER_ACHIEVEMENTS = 'achievements';
 
-function achievement_defaults(): array
+/** Jenis yang sedang dibuka dari alamat (?type=...). Selain "lomba" dianggap sertifikat. */
+function achievement_type_from_query(): string
+{
+    $type = $_GET['type'] ?? '';
+    return is_string($type) && $type === 'lomba' ? 'lomba' : 'sertifikat';
+}
+
+/** Jenis untuk menu & halaman daftar: data lama "penghargaan" ikut menu Lomba. */
+function achievement_page_type(string $type): string
+{
+    return $type === 'sertifikat' ? 'sertifikat' : 'lomba';
+}
+
+/** Alamat daftar per jenis. */
+function achievement_list_url(string $type): string
+{
+    return '/admin/achievements/?type=' . achievement_page_type($type);
+}
+
+function achievement_defaults(string $type = 'sertifikat'): array
 {
     return [
-        'type' => 'sertifikat',
+        'type' => $type,
         'title_ind' => '', 'title_eng' => '',
         'issuer' => '', 'issued' => '',
         'result_ind' => '', 'result_eng' => '',
@@ -56,7 +83,7 @@ function achievement_validate(array $d, ?array $image): array
 {
     $errors = [];
     if (!isset(ACHIEVEMENT_TYPES[$d['type']])) {
-        $errors['type'] = 'Pilih jenis: sertifikat, lomba, atau penghargaan.';
+        $errors['type'] = 'Pilih jenis: sertifikat atau lomba.';
     }
     $rules = [
         'title_ind'  => ['judul (Indonesia)', 150, true],
@@ -135,6 +162,7 @@ function achievement_save(array $d, ?array $row, ?array $image): int
 
 function achievement_form(array $d, array $errors, string $action, string $submitLabel, ?array $row): void
 {
+    $isCompetition = achievement_page_type($d['type']) === 'lomba';
     ?>
     <form method="post" action="<?= e($action) ?>" enctype="multipart/form-data" class="form project-form" novalidate>
       <?= csrf_field() ?>
@@ -142,7 +170,8 @@ function achievement_form(array $d, array $errors, string $action, string $submi
       <section class="panel card box" aria-labelledby="sec-main">
         <h2 class="panel-title" id="sec-main"><?= icon('award') ?>Data utama</h2>
         <?php choice_field($errors, 'type', 'Jenis', ACHIEVEMENT_TYPES, $d['type']); ?>
-        <?php bilingual_field($d, $errors, 'title', 'Judul', 'Title', 150, true, false, 'Contoh: Lomba Desain Web Tingkat Kota.'); ?>
+        <?php bilingual_field($d, $errors, 'title', 'Judul', 'Title', 150, true, false,
+            $isCompetition ? 'Contoh: Lomba Desain Web Tingkat Kota.' : 'Contoh: Dasar Pemrograman Web.'); ?>
         <div class="grid-2">
           <div class="field">
             <label for="issuer">Penyelenggara <span class="req" aria-hidden="true">*</span></label>
@@ -159,7 +188,8 @@ function achievement_form(array $d, array $errors, string $action, string $submi
             <?= field_error($errors, 'issued') ?>
           </div>
         </div>
-        <?php bilingual_field($d, $errors, 'result', 'Hasil', 'Result', 100, false, false, 'Contoh: Juara 2, Lulus, Finalis. Boleh kosong.'); ?>
+        <?php bilingual_field($d, $errors, 'result', 'Hasil', 'Result', 100, false, false,
+            $isCompetition ? 'Contoh: Juara 2, Finalis. Kosong = tampil sebagai "Peserta".' : 'Contoh: Lulus, Nilai 92. Boleh kosong.'); ?>
         <div class="field">
           <label for="credential_url">Tautan bukti <span class="opt">(opsional)</span></label>
           <input class="input" id="credential_url" name="credential_url" type="url" inputmode="url" maxlength="255" placeholder="https://"
@@ -171,8 +201,13 @@ function achievement_form(array $d, array $errors, string $action, string $submi
 
       <section class="panel card box" aria-labelledby="sec-photo">
         <h2 class="panel-title" id="sec-photo"><?= icon('photo') ?>Gambar</h2>
+        <?php if ($isCompetition): ?>
+        <?php image_field($errors, 'image', 'Foto lomba', UPLOAD_FOLDER_ACHIEVEMENTS, $row['image'] ?? null, $d['remove_image'],
+            'Foto kegiatan atau piagam lomba (tampil sebagai tautan "Foto"). JPG, PNG, atau WebP, maksimal 2 MB.'); ?>
+        <?php else: ?>
         <?php image_field($errors, 'image', 'Gambar sertifikat', UPLOAD_FOLDER_ACHIEVEMENTS, $row['image'] ?? null, $d['remove_image'],
-            'Foto atau pindaian sertifikat/piagam. JPG, PNG, atau WebP, maksimal 2 MB. Ukuran ideal 4:3.'); ?>
+            'Foto atau pindaian sertifikat. JPG, PNG, atau WebP, maksimal 2 MB. Ukuran ideal 4:3.'); ?>
+        <?php endif; ?>
       </section>
 
       <section class="panel card box" aria-labelledby="sec-show">
@@ -181,8 +216,8 @@ function achievement_form(array $d, array $errors, string $action, string $submi
       </section>
 
       <div class="form-actions form-actions-sticky">
-        <a class="btn white" href="/admin/achievements/">Batal</a>
-        <button class="btn bg-blue" type="submit"><?= icon('check') ?><?= e($submitLabel) ?></button>
+        <a class="btn white" href="<?= e(achievement_list_url($d['type'])) ?>">Batal</a>
+        <button class="btn btn-primary" type="submit"><?= icon('check') ?><?= e($submitLabel) ?></button>
       </div>
     </form>
     <?php

@@ -1,6 +1,6 @@
 /*
  * Skrip utama (halaman publik dan panel admin).
- * - Menu lipat di HP
+ * - Tombol "Menu" (halaman publik) dan menu lipat di HP (admin)
  * - Tombol tampilkan/sembunyikan password
  * - Fokus ke ringkasan error / hasil form kontak setelah formulir dikirim
  * - Tombol "Tampilkan lebih banyak" (sertifikat)
@@ -32,7 +32,59 @@
   }
 })();
 
-/* Menu lipat di HP */
+/* Tombol "Menu" di halaman publik (layar sempit): membuka panel daftar bagian.
+   Ada dua tombol di beranda (di bingkai hero dan di navbar melayang), masing-masing dengan panelnya. */
+(function () {
+  var pills = Array.prototype.slice.call(document.querySelectorAll('.menu-pill'));
+  if (!pills.length) return;
+
+  function panelOf(btn) { return document.getElementById(btn.getAttribute('aria-controls')); }
+  function setOpen(btn, open) {
+    var panel = panelOf(btn);
+    if (!panel) return;
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function closeAll(except) {
+    pills.forEach(function (b) { if (b !== except) setOpen(b, false); });
+  }
+
+  pills.forEach(function (btn) {
+    var panel = panelOf(btn);
+    if (!panel) return;
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      closeAll(btn);
+      setOpen(btn, open);
+      if (open) {
+        var first = panel.querySelector('a');
+        if (first) first.focus();
+      }
+    });
+    // Tutup panel setelah memilih tautan
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(btn, false);
+    });
+  });
+
+  // Esc menutup panel dan mengembalikan fokus ke tombolnya; klik di luar juga menutup
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    pills.forEach(function (btn) {
+      if (btn.getAttribute('aria-expanded') === 'true') { setOpen(btn, false); btn.focus(); }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    pills.forEach(function (btn) {
+      var panel = panelOf(btn);
+      if (btn.getAttribute('aria-expanded') === 'true' && !btn.contains(e.target) && panel && !panel.contains(e.target)) {
+        setOpen(btn, false);
+      }
+    });
+  });
+})();
+
+/* Menu lipat di panel admin (HP) */
 (function () {
   var btn = document.querySelector('.menu-btn');
   var menu = document.getElementById('nav-links');

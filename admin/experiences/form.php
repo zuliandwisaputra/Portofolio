@@ -220,7 +220,7 @@ function experience_form(array $d, array $errors, string $action, string $submit
 
       <div class="form-actions form-actions-sticky">
         <a class="btn white" href="/admin/experiences/">Batal</a>
-        <button class="btn bg-blue" type="submit"><?= icon('check') ?><?= e($submitLabel) ?></button>
+        <button class="btn btn-primary" type="submit"><?= icon('check') ?><?= e($submitLabel) ?></button>
       </div>
     </form>
     <?php
