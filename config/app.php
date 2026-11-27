@@ -34,9 +34,11 @@ return [
 
     // Kategori skill (urutan di sini = urutan tampil di beranda).
     'skill_categories' => [
-        'frontend' => ['id' => 'Frontend', 'en' => 'Frontend'],
-        'backend'  => ['id' => 'Backend',  'en' => 'Backend'],
-        'database' => ['id' => 'Database', 'en' => 'Database'],
-        'tools'    => ['id' => 'Tools',    'en' => 'Tools'],
+        'language'  => ['id' => 'Bahasa pemrograman',  'en' => 'Programming languages'],
+        'framework' => ['id' => 'Framework & library', 'en' => 'Frameworks & libraries'],
+        'frontend'  => ['id' => 'Frontend',            'en' => 'Frontend'],
+        'backend'   => ['id' => 'Backend',             'en' => 'Backend'],
+        'database'  => ['id' => 'Database',            'en' => 'Database'],
+        'tools'     => ['id' => 'Tools',               'en' => 'Tools'],
     ],
 ];

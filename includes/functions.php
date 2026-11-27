@@ -341,12 +341,6 @@ function tech_icon(string $name): ?string
     return $map[mb_strtolower(trim($name))] ?? null;
 }
 
-/** Ikon untuk kategori skill. */
-function skill_category_icon(string $category): string
-{
-    return ['frontend' => 'code', 'backend' => 'term', 'database' => 'db', 'tools' => 'tool'][$category] ?? 'tools';
-}
-
 /**
  * Project yang sudah terbit, lengkap dengan daftar nama teknologinya (kunci 'skills').
  * $featured = hanya unggulan; $category = saring kategori; $limit = batas jumlah.

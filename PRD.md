@@ -123,8 +123,9 @@ Beranda memuat semua bagian penting dalam satu halaman panjang.
 2.  Tentang: dua sampai tiga paragraf perkenalan dan tautan media
     sosial.
 
-3.  Skill: dikelompokkan per kategori, misalnya Frontend, Backend,
-    Database, dan Tools.
+3.  Skill: dikelompokkan per kategori: Bahasa pemrograman, Framework &
+    library, Frontend, Backend, Database, dan Tools. Kategori yang belum
+    punya skill tidak ditampilkan.
 
 4.  Project unggulan: paling banyak 6 kartu project bertanda unggulan,
     dengan tombol "Lihat semua project".
