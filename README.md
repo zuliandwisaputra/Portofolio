@@ -87,14 +87,16 @@ database/    portofolio.sql (tabel + data awal)
 
 | Alamat | Isi |
 |---|---|
-| `/id/` dan `/en/` | Beranda: hero, tentang, skill, project unggulan (maks. 6), pengalaman & pendidikan, sertifikat, lomba, kontak |
+| `/id/` dan `/en/` | Beranda: hero, tentang, skill, project unggulan (maks. 6), pengalaman & pendidikan, lomba, sertifikat (dalam folder), kontak |
 | `/id/projects` | Semua project yang berstatus Tampil, bisa disaring per kategori (`?category=web`) |
 | `/id/project/nama-project` | Detail project: sampul, deskripsi, peran, tahun, teknologi, tautan demo & kode, galeri |
 | `/sitemap.xml`, `/robots.txt` | Untuk mesin pencari; Draf dan panel admin tidak ikut |
 
 - Hanya data berstatus **Tampil** yang muncul. Bagian yang belum punya isi (misalnya belum ada sertifikat) disembunyikan
   beserta menunya.
-- Sertifikat: 6 pertama tampil, sisanya muncul lewat tombol *Tampilkan lebih banyak*.
+- Sertifikat ada di dalam **folder** (paling bawah, sebelum Kontak). Tertutup: 5 sertifikat terbaru menyembul dan mengipas saat
+  disentuh kursor. Klik folder untuk membuka; tutup dengan menyeret kartu ke bawah, tombol Esc, atau tombol *Tutup folder*
+  (di HP pakai tombol). Tanpa JavaScript semua sertifikat langsung tampil sebagai kartu.
 - Lomba tampil sebagai daftar baris: hasil (kosong = "Peserta"), nama lomba, penyelenggara, bulan, tautan *Bukti* dan *Foto*.
 - Statistik hero dihitung otomatis: jumlah project, sertifikat, dan lomba.
 - Jenis lama **penghargaan** tidak dipakai lagi. Kalau databasemu masih punya data berjenis ini, data itu tidak tampil
@@ -127,6 +129,7 @@ database/    portofolio.sql (tabel + data awal)
 | Animasi masuk | Beranda, sekali per kunjungan | Panel hitam berisi nama terangkat, lalu nama muncul huruf demi huruf, disusul foto, menu, peran, dan baris tombol. Selesai dalam ±1,4 detik. Angka ringkas menghitung naik dari 0. |
 | Efek ketik | Beranda | Peran di hero berganti-ganti seperti diketik. Daftarnya dari menu Profil → Daftar peran. |
 | Animasi scroll | Semua halaman publik | Tiap bagian muncul saat digulir ke layar: judul lebih dulu, lalu kartu berurutan. Tiap elemen hanya sekali. |
+| Folder sertifikat | Beranda | Kartu terbang dari folder ke susunan kartu saat dibuka, dan masuk kembali saat ditutup (kode di `main.js`). |
 | Navbar melayang & aktif | Beranda | Navbar turun setelah bingkai hero digulir lewat, dan menandai bagian yang sedang dibaca. |
 | Efek hover | Semua halaman | Gambar kartu project dan tombol sedikit terangkat saat disentuh kursor. |
 
@@ -158,7 +161,7 @@ Selama gambar belum diunggah, website menampilkan placeholder bergambar (bukan f
 | Sampul project | Project → Ubah → Gambar sampul | `uploads/projects/` | gambar jendela browser abu-abu |
 | Galeri project (maks. 8) | Project → Ubah → Galeri | `uploads/projects/` | galeri tidak ditampilkan |
 | Foto pengalaman/pendidikan | Pengalaman → Ubah → Foto | `uploads/experiences/` | tidak ada foto |
-| Gambar sertifikat | Sertifikat → Ubah → Gambar sertifikat | `uploads/achievements/` | kertas dengan garis |
+| Gambar sertifikat | Sertifikat → Ubah → Gambar sertifikat | `uploads/achievements/` | kartu teks berisi judul & penyelenggara |
 | Foto lomba | Lomba → Ubah → Foto lomba | `uploads/achievements/` | tautan *Foto* tidak ditampilkan |
 | CV (PDF) | Profil → CV | `uploads/cv/` | tombol Unduh CV disembunyikan |
 

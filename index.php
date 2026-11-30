@@ -4,7 +4,7 @@
  * Alamat tanpa kode bahasa (/) diarahkan otomatis sesuai cookie atau bahasa browser.
  *
  * Urutan bagian: hero, tentang, skill, project unggulan, pengalaman & pendidikan,
- * sertifikat, lomba, kontak. Bagian yang belum punya isi (semua Draf/kosong) disembunyikan.
+ * lomba, sertifikat (di dalam folder), kontak. Bagian yang belum punya isi (semua Draf/kosong) disembunyikan.
  *
  * Hero: bingkai bertepi hitam, nama raksasa di belakang foto tanpa latar (unggah PNG/WebP
  * transparan lewat Admin → Profil → Foto hero). Huruf yang tertutup tubuh tampil samar lewat
@@ -88,7 +88,6 @@ if ($sections['certificates'] || $sections['competitions']) {
         }
     }
 }
-const CERTIFICATES_VISIBLE = 6; // sisanya muncul setelah tombol "Tampilkan lebih banyak"
 
 // ---------- Hal kecil untuk tampilan ----------
 $nameWords = preg_split('/\s+/u', $fullName) ?: [$fullName];
@@ -346,51 +345,6 @@ $roleMarkup = $roles ? '<span class="typed">' . e($roles[0]) . '</span><span cla
   </section>
   <?php endif; ?>
 
-  <?php if ($certificates): ?>
-  <!-- ===================== SERTIFIKAT ===================== -->
-  <section class="sec" id="certificates" aria-labelledby="certificates-title">
-    <div class="sec-top">
-      <div><span class="kicker"><?= e(t('certificates.kicker')) ?></span><h2 class="title-xl" id="certificates-title"><?= e(t('certificates.title')) ?></h2></div>
-      <div class="sec-meta"><span class="count"><?= e(t('certificates.count', ['n' => count($certificates)])) ?></span></div>
-    </div>
-    <ul class="certs" id="cert-list">
-      <?php foreach ($certificates as $i => $a):
-          $title  = tr($a, 'title');
-          $img    = responsive_img('achievements', $a['image'], t('certificates.image_alt', ['title' => $title]),
-              '(max-width: 767px) calc(100vw - 32px), (max-width: 1023px) 45vw, 340px');
-          $proof  = safe_url($a['credential_url'] ?? '');
-          $result = tr($a, 'result');
-      ?>
-      <li<?= $i >= CERTIFICATES_VISIBLE ? ' class="is-extra"' : '' ?>>
-        <article class="cert"<?= $i === CERTIFICATES_VISIBLE ? ' tabindex="-1" data-first-extra' : '' ?>>
-          <?php if ($img !== ''): ?>
-          <a class="frame" href="<?= e(upload_url('achievements', $a['image'])) ?>" target="_blank" rel="noopener"><?= $img ?></a>
-          <?php else: ?>
-          <div class="frame" aria-hidden="true"><div class="paper"><i></i><span><i></i><i></i></span><em></em></div></div>
-          <?php endif; ?>
-          <div class="cert-b">
-            <p class="issuer"><?= e($a['issuer']) ?></p>
-            <h3><?= e($title) ?></h3>
-            <?php if ($result !== ''): ?><p class="res"><?= e($result) ?></p><?php endif; ?>
-            <div class="cert-foot">
-              <span class="count"><?= e(format_month($a['issued_date'])) ?></span>
-              <?php if ($proof !== ''): ?>
-              <a class="arrow-link" href="<?= e($proof) ?>" target="_blank" rel="noopener"><?= e(t('certificates.proof')) ?><span class="sr-only">: <?= e($title) ?></span><?= icon('arrow-ne') ?></a>
-              <?php endif; ?>
-            </div>
-          </div>
-        </article>
-      </li>
-      <?php endforeach; ?>
-    </ul>
-    <?php if (count($certificates) > CERTIFICATES_VISIBLE): ?>
-    <div class="more">
-      <button class="btn btn-outline" type="button" data-more="cert-list" aria-controls="cert-list" aria-expanded="false" hidden><?= e(t('certificates.more')) ?><?= icon('down', 'i dn') ?></button>
-    </div>
-    <?php endif; ?>
-  </section>
-  <?php endif; ?>
-
   <?php if ($competitions): ?>
   <!-- ===================== LOMBA ===================== -->
   <section class="sec" id="competitions" aria-labelledby="competitions-title">
@@ -420,6 +374,70 @@ $roleMarkup = $roles ? '<span class="typed">' . e($roles[0]) . '</span><span cla
       </li>
       <?php endforeach; ?>
     </ol>
+  </section>
+  <?php endif; ?>
+
+  <?php if ($certificates): ?>
+  <!-- ===================== SERTIFIKAT (folder) =====================
+       Dengan JavaScript: sertifikat tersimpan di dalam folder; klik folder untuk membuka,
+       seret kartu ke bawah / tekan Esc / tombol "Tutup folder" untuk menutup (assets/js/main.js).
+       Tanpa JavaScript: folder tidak ditampilkan dan semua sertifikat langsung tampil sebagai grid. -->
+  <section class="sec" id="certificates" aria-labelledby="certificates-title">
+    <div class="sec-top">
+      <div><span class="kicker"><?= e(t('certificates.kicker')) ?></span><h2 class="title-xl" id="certificates-title"><?= e(t('certificates.title')) ?></h2></div>
+      <div class="sec-meta"><span class="count"><?= e(t('certificates.count', ['n' => count($certificates)])) ?></span></div>
+    </div>
+    <div class="cert-folder" data-folder>
+      <div class="folder-stage">
+        <div class="folder-back" aria-hidden="true"></div>
+        <ul class="certs" id="cert-list">
+          <?php foreach ($certificates as $i => $a):
+              $title  = tr($a, 'title');
+              $img    = responsive_img('achievements', $a['image'], t('certificates.image_alt', ['title' => $title]),
+                  '(max-width: 767px) calc(100vw - 32px), (max-width: 1023px) 45vw, 340px');
+              $proof  = safe_url($a['credential_url'] ?? '');
+              $result = tr($a, 'result');
+          ?>
+          <li>
+            <article class="cert"<?= $i === 0 ? ' tabindex="-1" data-first-cert' : '' ?>>
+              <?php if ($img !== ''): ?>
+              <a class="frame" href="<?= e(upload_url('achievements', $a['image'])) ?>" target="_blank" rel="noopener"><?= $img ?></a>
+              <?php else: ?>
+              <!-- Belum ada gambar sertifikat: kartu teks dari data (bukan gambar karangan) -->
+              <div class="frame" aria-hidden="true">
+                <div class="paper">
+                  <span class="paper-k"><?= e(t('certificates.paper')) ?></span>
+                  <strong class="paper-t"><?= e($title) ?></strong>
+                  <span class="paper-i"><?= e($a['issuer']) ?></span>
+                  <span class="paper-f"><i></i><em></em></span>
+                </div>
+              </div>
+              <?php endif; ?>
+              <div class="cert-b">
+                <p class="issuer"><?= e($a['issuer']) ?></p>
+                <h3><?= e($title) ?></h3>
+                <?php if ($result !== ''): ?><p class="res"><?= e($result) ?></p><?php endif; ?>
+                <div class="cert-foot">
+                  <span class="count"><?= e(format_month($a['issued_date'])) ?></span>
+                  <?php if ($proof !== ''): ?>
+                  <a class="arrow-link" href="<?= e($proof) ?>" target="_blank" rel="noopener"><?= e(t('certificates.proof')) ?><span class="sr-only">: <?= e($title) ?></span><?= icon('arrow-ne') ?></a>
+                  <?php endif; ?>
+                </div>
+              </div>
+            </article>
+          </li>
+          <?php endforeach; ?>
+        </ul>
+        <button class="folder-front" type="button" aria-expanded="false" aria-controls="cert-list" hidden>
+          <span class="folder-plate"><?= icon('folder') ?><span><?= e(t('certificates.folder')) ?></span><b><?= e(t('certificates.files', ['n' => count($certificates)])) ?></b></span>
+          <span class="folder-cta"><?= e(t('certificates.open_hint')) ?><?= icon('arrow-up') ?></span>
+        </button>
+      </div>
+      <div class="folder-bar" hidden>
+        <p class="folder-hint"><span class="hint-mouse"><?= e(t('certificates.drag_hint')) ?></span><span class="hint-touch"><?= e(t('certificates.close_hint')) ?></span></p>
+        <button class="btn btn-outline folder-close" type="button" aria-controls="cert-list"><?= icon('folder') ?><?= e(t('certificates.close')) ?></button>
+      </div>
+    </div>
   </section>
   <?php endif; ?>
 

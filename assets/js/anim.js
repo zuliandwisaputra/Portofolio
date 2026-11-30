@@ -63,7 +63,7 @@
   /* ---------- 3. Animasi scroll ---------- */
   // Judul raksasa (.big) naik sedikit lebih jauh daripada isi biasa.
   var REVEAL = '.sec-top, .statement, .about-text, .facts, .index > li, .works > li, .group-head, .rows > li,' +
-    ' .certs > li, .more, .awards > li, .contact, .page-top, .filters, .empty-note,' +
+    ' .cert-folder, .awards > li, .contact, .page-top, .filters, .empty-note,' +
     ' .pd-cover, .pd-body > *, .pd-gallery h2, .gallery > li, .foot-top, .foot-name, .foot-bottom';
   var BIG = '.sec-top, .statement, .page-top, .foot-name';
 

@@ -73,9 +73,15 @@ return [
     'certificates.kicker' => 'Certificates & courses',
     'certificates.title' => 'Certificates',
     'certificates.count' => ':n certificates',
-    'certificates.more'  => 'Show more',
     'certificates.proof' => 'Credential',
     'certificates.image_alt' => 'Certificate: :title',
+    'certificates.paper' => 'Certificate',
+    'certificates.folder' => 'Certificates',
+    'certificates.files' => ':n files',
+    'certificates.open_hint' => 'Click the folder to open',
+    'certificates.close' => 'Close folder',
+    'certificates.drag_hint' => 'Drag a card down or press Esc to close the folder',
+    'certificates.close_hint' => 'Tap "Close folder" to put them back',
 
     // Competitions
     'competitions.kicker' => 'Competitions',

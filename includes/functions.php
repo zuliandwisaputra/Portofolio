@@ -299,7 +299,7 @@ function nav_items(bool $isHome): array
     }
     $home  = $isHome ? '' : lang_url('');
     $items = [];
-    foreach (['about', 'skills', 'projects', 'experience', 'certificates', 'competitions', 'contact'] as $id) {
+    foreach (['about', 'skills', 'projects', 'experience', 'competitions', 'certificates', 'contact'] as $id) {
         if (!empty($sections[$id])) {
             $items[] = [$id, t('nav.' . $id), $home . '#' . $id];
         } elseif ($id === 'projects' && !empty($sections['all_projects'])) {

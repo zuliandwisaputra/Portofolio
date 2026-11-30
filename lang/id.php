@@ -73,9 +73,15 @@ return [
     'certificates.kicker' => 'Sertifikat & kursus',
     'certificates.title' => 'Sertifikat',
     'certificates.count' => ':n sertifikat',
-    'certificates.more'  => 'Tampilkan lebih banyak',
     'certificates.proof' => 'Kredensial',
     'certificates.image_alt' => 'Sertifikat: :title',
+    'certificates.paper' => 'Sertifikat',
+    'certificates.folder' => 'Sertifikat',
+    'certificates.files' => ':n file',
+    'certificates.open_hint' => 'Klik folder untuk membuka',
+    'certificates.close' => 'Tutup folder',
+    'certificates.drag_hint' => 'Seret kartu ke bawah atau tekan Esc untuk menutup folder',
+    'certificates.close_hint' => 'Tekan "Tutup folder" untuk memasukkan kembali',
 
     // Lomba
     'competitions.kicker' => 'Kompetisi',

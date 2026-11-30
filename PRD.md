@@ -108,7 +108,7 @@ Beranda memuat semua bagian penting dalam satu halaman panjang.
 
 | Halaman        | Alamat                   | Isi                                                                                         |
 |----------------|--------------------------|---------------------------------------------------------------------------------------------|
-| Beranda        | /id/ atau /en/           | Hero, Tentang, Skill, Project unggulan, Pengalaman & pendidikan, Sertifikat, Lomba, Kontak  |
+| Beranda        | /id/ atau /en/           | Hero, Tentang, Skill, Project unggulan, Pengalaman & pendidikan, Lomba, Sertifikat, Kontak  |
 | Daftar project | /id/projects             | Semua project yang sudah terbit, dengan filter kategori                                     |
 | Detail project | /id/project/nama-project | Galeri gambar, deskripsi, peran, tahun, teknologi, tautan demo dan repo                     |
 | 404            | Alamat yang tidak ada    | Pesan singkat dan tombol kembali ke beranda                                                 |
@@ -132,19 +132,27 @@ Beranda memuat semua bagian penting dalam satu halaman panjang.
 
 5.  Pengalaman & pendidikan: timeline, yang terbaru di atas.
 
-6.  Sertifikat: kartu, yang terbaru di atas. Enam pertama langsung
-    tampil, sisanya lewat tombol "Tampilkan lebih banyak".
-
-7.  Lomba: daftar baris, yang terbaru di atas. Tiap baris berisi hasil
+6.  Lomba: daftar baris, yang terbaru di atas. Tiap baris berisi hasil
     (misalnya Juara 2, atau "Peserta" kalau kosong), nama lomba,
     penyelenggara, bulan, serta tautan bukti dan foto kalau ada.
+
+7.  Sertifikat (bagian isi paling bawah, sebelum Kontak): semua
+    sertifikat disimpan di dalam sebuah folder. Saat tertutup, lima
+    sertifikat terbaru menyembul dari folder dan mengipas saat disentuh
+    kursor. Folder diklik (atau Enter/Spasi) untuk membuka: semua
+    sertifikat keluar dan tersusun jadi kartu, yang terbaru di atas.
+    Folder ditutup dengan menyeret kartu ke bawah (mouse), tombol Esc,
+    atau tombol "Tutup folder". Sertifikat yang belum punya gambar
+    tampil sebagai kartu teks berisi judul dan penyelenggaranya. Tanpa
+    JavaScript, folder tidak ditampilkan dan semua sertifikat langsung
+    tampil sebagai kartu.
 
 8.  Kontak: form (nama, email, pesan) dan tautan email, WhatsApp
     (hanya kalau nomornya diisi di Profil), serta ikon media sosial.
 
 **Elemen di semua halaman**
 
-- Menu: Tentang, Skill, Project, Pengalaman, Sertifikat, Lomba, Kontak.
+- Menu: Tentang, Skill, Project, Pengalaman, Lomba, Sertifikat, Kontak.
 
 - Di beranda, menu berada di dalam bingkai hero: ikon media sosial di
   kiri atas, menu di tengah, pilihan bahasa dan tombol tema di kanan.
@@ -316,8 +324,10 @@ animasi masuk saat website dibuka dan animasi scroll di tiap bagian.
 - Tiap bagian muncul dengan gerakan halus saat masuk ke layar: judul
   lebih dulu, lalu isinya.
 
-- Kartu project, baris skill, sertifikat, dan lomba muncul berurutan
-  dengan jeda singkat.
+- Kartu project, baris skill, dan lomba muncul berurutan dengan jeda
+  singkat. Folder sertifikat muncul sebagai satu kesatuan; kartu di
+  dalamnya bergerak saat folder dibuka atau ditutup (gerakan pegas
+  singkat, berjeda 35 ms per kartu).
 
 - Gambar kartu project sedikit terangkat saat disentuh kursor.
 
@@ -333,7 +343,7 @@ animasi masuk saat website dibuka dan animasi scroll di tiap bagian.
 | Hal                 | Batas                                                                    |
 |---------------------|--------------------------------------------------------------------------|
 | Cara membuat        | CSS dan JavaScript biasa, tanpa Three.js dan tanpa library animasi       |
-| Yang dianimasikan   | Hanya posisi dan transparansi, supaya tata letak tidak bergeser          |
+| Yang dianimasikan   | Hanya posisi dan transparansi (kartu di folder sertifikat juga memakai putaran dan skala lewat transform), supaya tata letak tidak bergeser |
 | Durasi tiap gerakan | 0,3 sampai 0,6 detik                                                     |
 | Foto hero           | Format WebP, lebar 1200 px (versi kecil 600 px), target 200 KB atau kurang, dimuat paling awal |
 | Skrip animasi       | 10 KB atau kurang                                                        |
