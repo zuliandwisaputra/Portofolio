@@ -197,6 +197,12 @@ Beranda memuat semua bagian penting dalam satu halaman panjang.
 
 - Kedua tema memakai kumpulan variabel warna yang sama.
 
+- Saat tombol tema diklik, tema baru menyebar berbentuk lingkaran dari
+  tombol itu sampai memenuhi layar (0,55 detik), memakai View
+  Transitions API bawaan browser. Browser yang belum mendukung, atau
+  pengunjung yang menyalakan "kurangi gerakan", langsung berganti tanpa
+  animasi.
+
 ## Panel admin
 
 Panel admin berada di /admin, hanya bisa dibuka setelah login, dan punya
@@ -343,7 +349,7 @@ animasi masuk saat website dibuka dan animasi scroll di tiap bagian.
 | Hal                 | Batas                                                                    |
 |---------------------|--------------------------------------------------------------------------|
 | Cara membuat        | CSS dan JavaScript biasa, tanpa Three.js dan tanpa library animasi       |
-| Yang dianimasikan   | Hanya posisi dan transparansi (kartu di folder sertifikat juga memakai putaran dan skala lewat transform), supaya tata letak tidak bergeser |
+| Yang dianimasikan   | Hanya posisi dan transparansi (kartu di folder sertifikat juga memakai putaran dan skala lewat transform; ganti tema memakai lingkaran clip-path pada potret halaman), supaya tata letak tidak bergeser |
 | Durasi tiap gerakan | 0,3 sampai 0,6 detik                                                     |
 | Foto hero           | Format WebP, lebar 1200 px (versi kecil 600 px), target 200 KB atau kurang, dimuat paling awal |
 | Skrip animasi       | 10 KB atau kurang                                                        |

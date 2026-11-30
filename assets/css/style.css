@@ -141,6 +141,10 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
 .theme-btn .i-sun { display: none; }
 :root[data-theme="dark"] .theme-btn .i-sun { display: block; }
 :root[data-theme="dark"] .theme-btn .i-moon { display: none; }
+/* Animasi ganti tema: tema baru menyebar berbentuk lingkaran dari tombol (assets/js/theme.js).
+   Fade bawaan browser dimatikan; selama berganti, transisi warna elemen juga dimatikan. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
 /* Tombol menu panel admin (hanya muncul kalau JavaScript aktif) */
 .menu-btn { display: none !important; }
 .menu-btn .i-close { display: none; }

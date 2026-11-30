@@ -130,6 +130,7 @@ database/    portofolio.sql (tabel + data awal)
 | Efek ketik | Beranda | Peran di hero berganti-ganti seperti diketik. Daftarnya dari menu Profil → Daftar peran. |
 | Animasi scroll | Semua halaman publik | Tiap bagian muncul saat digulir ke layar: judul lebih dulu, lalu kartu berurutan. Tiap elemen hanya sekali. |
 | Folder sertifikat | Beranda | Kartu terbang dari folder ke susunan kartu saat dibuka, dan masuk kembali saat ditutup (kode di `main.js`). |
+| Ganti tema | Semua halaman + admin | Tema baru menyebar berbentuk lingkaran dari tombol tema (0,55 detik, View Transitions API bawaan browser, kode di `theme.js`). Browser lama yang belum mendukung langsung berganti tanpa animasi. |
 | Navbar melayang & aktif | Beranda | Navbar turun setelah bingkai hero digulir lewat, dan menandai bagian yang sedang dibaca. |
 | Efek hover | Semua halaman | Gambar kartu project dan tombol sedikit terangkat saat disentuh kursor. |
 
