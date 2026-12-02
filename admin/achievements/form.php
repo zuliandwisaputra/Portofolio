@@ -203,7 +203,7 @@ function achievement_form(array $d, array $errors, string $action, string $submi
         <h2 class="panel-title" id="sec-photo"><?= icon('photo') ?>Gambar</h2>
         <?php if ($isCompetition): ?>
         <?php image_field($errors, 'image', 'Foto lomba', UPLOAD_FOLDER_ACHIEVEMENTS, $row['image'] ?? null, $d['remove_image'],
-            'Foto kegiatan atau piagam lomba (tampil sebagai tautan "Foto"). JPG, PNG, atau WebP, maksimal 2 MB.'); ?>
+            'Foto kegiatan atau piagam lomba (tampil sebagai gambar kecil di samping lomba, bisa diklik). JPG, PNG, atau WebP, maksimal 2 MB. Paling pas mendatar 4:3, misalnya 1600 × 1200 px.'); ?>
         <?php else: ?>
         <?php image_field($errors, 'image', 'Gambar sertifikat', UPLOAD_FOLDER_ACHIEVEMENTS, $row['image'] ?? null, $d['remove_image'],
             'Foto atau pindaian sertifikat. JPG, PNG, atau WebP, maksimal 2 MB. Ukuran ideal 4:3.'); ?>

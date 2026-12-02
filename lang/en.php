@@ -90,7 +90,8 @@ return [
     'competitions.type'  => 'Competition',
     'competitions.joined'=> 'Participant',
     'competitions.proof' => 'Proof',
-    'competitions.photo' => 'Photo',
+    'competitions.photo_alt' => 'Photo from :title',
+    'competitions.photo_open' => 'View photo: :title',
 
     // Contact
     'contact.kicker'     => 'Contact',

@@ -134,7 +134,9 @@ Beranda memuat semua bagian penting dalam satu halaman panjang.
 
 6.  Lomba: daftar baris, yang terbaru di atas. Tiap baris berisi hasil
     (misalnya Juara 2, atau "Peserta" kalau kosong), nama lomba,
-    penyelenggara, bulan, serta tautan bukti dan foto kalau ada.
+    penyelenggara, bulan, tautan bukti kalau ada, dan foto lomba
+    sebagai gambar kecil yang bisa diklik untuk ukuran penuh (seperti
+    foto di Pengalaman; di HP foto tampil selebar layar).
 
 7.  Sertifikat (bagian isi paling bawah, sebelum Kontak): semua
     sertifikat disimpan di dalam sebuah folder. Saat tertutup, lima

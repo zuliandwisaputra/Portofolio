@@ -97,7 +97,8 @@ database/    portofolio.sql (tabel + data awal)
 - Sertifikat ada di dalam **folder** (paling bawah, sebelum Kontak). Tertutup: 5 sertifikat terbaru menyembul dan mengipas saat
   disentuh kursor. Klik folder untuk membuka; tutup dengan menyeret kartu ke bawah, tombol Esc, atau tombol *Tutup folder*
   (di HP pakai tombol). Tanpa JavaScript semua sertifikat langsung tampil sebagai kartu.
-- Lomba tampil sebagai daftar baris: hasil (kosong = "Peserta"), nama lomba, penyelenggara, bulan, tautan *Bukti* dan *Foto*.
+- Lomba tampil sebagai daftar baris: hasil (kosong = "Peserta"), nama lomba, penyelenggara, bulan, tautan *Bukti*, dan foto
+  lomba sebagai gambar kecil di kanan (klik untuk ukuran penuh; di HP selebar layar).
 - Statistik hero dihitung otomatis: jumlah project, sertifikat, dan lomba.
 - Jenis lama **penghargaan** tidak dipakai lagi. Kalau databasemu masih punya data berjenis ini, data itu tidak tampil
   di website dan diberi tanda merah di menu admin **Lomba**: ubah jenisnya jadi Lomba/Sertifikat, atau hapus.
@@ -163,7 +164,7 @@ Selama gambar belum diunggah, website menampilkan placeholder bergambar (bukan f
 | Galeri project (maks. 8) | Project → Ubah → Galeri | `uploads/projects/` | galeri tidak ditampilkan |
 | Foto pengalaman/pendidikan | Pengalaman → Ubah → Foto | `uploads/experiences/` | tidak ada foto |
 | Gambar sertifikat | Sertifikat → Ubah → Gambar sertifikat | `uploads/achievements/` | kartu teks berisi judul & penyelenggara |
-| Foto lomba | Lomba → Ubah → Foto lomba | `uploads/achievements/` | tautan *Foto* tidak ditampilkan |
+| Foto lomba | Lomba → Ubah → Foto lomba | `uploads/achievements/` | gambar kecil tidak ditampilkan |
 | CV (PDF) | Profil → CV | `uploads/cv/` | tombol Unduh CV disembunyikan |
 
 Nama file dibuat acak oleh sistem, jadi nama file aslimu bebas.

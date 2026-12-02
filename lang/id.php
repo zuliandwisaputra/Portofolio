@@ -90,7 +90,8 @@ return [
     'competitions.type'  => 'Lomba',
     'competitions.joined'=> 'Peserta',
     'competitions.proof' => 'Bukti',
-    'competitions.photo' => 'Foto',
+    'competitions.photo_alt' => 'Foto lomba :title',
+    'competitions.photo_open' => 'Lihat foto: :title',
 
     // Kontak
     'contact.kicker'     => 'Kontak',

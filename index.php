@@ -357,18 +357,20 @@ $roleMarkup = $roles ? '<span class="typed">' . e($roles[0]) . '</span><span cla
           $title  = tr($a, 'title');
           $result = tr($a, 'result');
           $proof  = safe_url($a['credential_url'] ?? '');
-          $image  = is_upload_name($a['image']) ? upload_url('achievements', $a['image']) : '';
+          $thumb  = responsive_img('achievements', $a['image'], t('competitions.photo_alt', ['title' => $title]), '(max-width: 767px) calc(100vw - 32px), 168px');
       ?>
       <li>
         <div class="result"><b><?= e($result !== '' ? $result : t('competitions.joined')) ?></b><span><?= icon('trophy') ?><?= e(t('competitions.type')) ?></span></div>
         <div class="award-main"><h3><?= e($title) ?></h3><p><?= e($a['issuer']) ?></p></div>
         <div class="award-side">
-          <span class="period"><?= e(format_month($a['issued_date'])) ?></span>
-          <?php if ($proof !== '' || $image !== ''): ?>
-          <div class="award-links">
-            <?php if ($proof !== ''): ?><a class="arrow-link" href="<?= e($proof) ?>" target="_blank" rel="noopener"><?= e(t('competitions.proof')) ?><span class="sr-only">: <?= e($title) ?></span><?= icon('arrow-ne') ?></a><?php endif; ?>
-            <?php if ($image !== ''): ?><a class="arrow-link" href="<?= e($image) ?>" target="_blank" rel="noopener"><?= e(t('competitions.photo')) ?><span class="sr-only">: <?= e($title) ?></span><?= icon('arrow-ne') ?></a><?php endif; ?>
+          <div class="award-meta">
+            <span class="period"><?= e(format_month($a['issued_date'])) ?></span>
+            <?php if ($proof !== ''): ?>
+            <a class="arrow-link" href="<?= e($proof) ?>" target="_blank" rel="noopener"><?= e(t('competitions.proof')) ?><span class="sr-only">: <?= e($title) ?></span><?= icon('arrow-ne') ?></a>
+            <?php endif; ?>
           </div>
+          <?php if ($thumb !== ''): ?>
+          <a class="row-thumb award-thumb" href="<?= e(upload_url('achievements', $a['image'])) ?>" target="_blank" rel="noopener" aria-label="<?= e(t('competitions.photo_open', ['title' => $title])) ?>"><?= $thumb ?></a>
           <?php endif; ?>
         </div>
       </li>
