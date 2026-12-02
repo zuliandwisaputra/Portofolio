@@ -7,9 +7,10 @@
  */
 
 return [
-    // 'local' untuk Laragon (pesan error tampil di layar),
-    // 'production' untuk hosting (pesan error hanya dicatat ke log).
-    'env' => 'local',
+    // 'auto' (disarankan): portofolio.test / localhost dianggap lokal (pesan error tampil di layar),
+    // domain lain di hosting otomatis 'production' (pesan error hanya dicatat ke log).
+    // Bisa juga dipaksa: 'local' atau 'production'.
+    'env' => 'auto',
 
     // Alamat utama website tanpa garis miring di akhir.
     // Kosongkan untuk dideteksi otomatis (cocok untuk Laragon: http://portofolio.test).

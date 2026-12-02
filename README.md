@@ -19,6 +19,11 @@ tanpa library animasi. Rincian kebutuhan ada di [PRD.md](PRD.md).
 | Desain ulang | Tampilan editorial monokrom: hero dengan foto tanpa latar di depan nama besar, Sertifikat & Lomba dipisah (website + admin), admin ikut gaya baru | Selesai |
 | 8. Uji & rilis | | Belum |
 
+## Online di hosting
+
+Langkah lengkap (Rumahweb paket termurah + domain .my.id) ada di [PANDUAN-HOSTING.md](PANDUAN-HOSTING.md).
+Website otomatis memakai mode *production* (pesan error disembunyikan) kalau dibuka bukan dari `portofolio.test`/`localhost`.
+
 ## Cara menjalankan di Laragon (Windows)
 
 Kebutuhan: Laragon dengan PHP 8.3 atau lebih baru dan MySQL/MariaDB (bawaan Laragon sudah cukup).

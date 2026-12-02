@@ -249,7 +249,7 @@ function next_sort_order(string $table): int
 function save_error(string $message, Throwable $e): string
 {
     error_log('[portofolio] ' . $message . ' ' . $e->getMessage());
-    return config('env') === 'production' ? $message : $message . ' Detail: ' . $e->getMessage();
+    return app_env() === 'production' ? $message : $message . ' Detail: ' . $e->getMessage();
 }
 
 /** Ambil id angka dari alamat (?id=5). Kalau tidak valid, kembali ke daftar dengan pesan. */

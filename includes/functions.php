@@ -19,13 +19,31 @@ function config(string $key, mixed $default = null): mixed
     return $GLOBALS['app_config'][$key] ?? $default;
 }
 
+/**
+ * Lingkungan website: 'local' (Laragon, pesan error tampil) atau 'production' (hosting, error hanya ke log).
+ * config 'env' => 'auto' (bawaan): alamat localhost, 127.0.0.1, atau berakhiran .test dianggap lokal;
+ * alamat lain (domain asli di hosting) otomatis dianggap production, jadi tidak perlu diganti manual.
+ */
+function app_env(): string
+{
+    $env = (string) config('env', 'auto');
+    if ($env === 'local' || $env === 'production') {
+        return $env;
+    }
+    if (PHP_SAPI === 'cli') {
+        return 'local';
+    }
+    $host = strtolower((string) preg_replace('/:\d+$/', '', (string) ($_SERVER['HTTP_HOST'] ?? '')));
+    return ($host === 'localhost' || $host === '127.0.0.1' || str_ends_with($host, '.test')) ? 'local' : 'production';
+}
+
 date_default_timezone_set((string) config('timezone', 'Asia/Jakarta'));
 
 /* ------------------------------------------------------------------
  * Pesan error: tampil di Laragon, disembunyikan di hosting.
  * ------------------------------------------------------------------ */
 error_reporting(E_ALL);
-if (config('env') === 'production') {
+if (app_env() === 'production') {
     ini_set('display_errors', '0');
     ini_set('log_errors', '1');
 } else {
@@ -42,7 +60,7 @@ set_exception_handler(function (Throwable $e): void {
         http_response_code(500);
         header('Content-Type: text/html; charset=UTF-8');
     }
-    $detail = config('env') === 'production'
+    $detail = app_env() === 'production'
         ? 'Terjadi kesalahan di server. Silakan coba lagi nanti.'
         : $e->getMessage();
     echo '<!doctype html><html lang="id"><meta charset="utf-8">'
